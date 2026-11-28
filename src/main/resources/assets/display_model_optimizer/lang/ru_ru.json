@@ -1,4 +1,5 @@
 {
+  "key.display_model_optimizer.distance": "Настроить дальность display-моделей",
   "modmenu.nameTranslation.display_model_optimizer": "Display Model Optimizer",
   "modmenu.descriptionTranslation.display_model_optimizer": "Оптимизирует отрисовку item_display и block_display кэшированием моделей, ограничением дальности, отсечением вне кадра и скрытием за блоками через Entity Culling.",
   "modmenu.summaryTranslation.display_model_optimizer": "Оптимизирует отрисовку item_display и block_display кэшированием моделей, ограничением дальности, отсечением вне кадра и скрытием за блоками через Entity Culling.",

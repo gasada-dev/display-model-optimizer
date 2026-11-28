@@ -13,7 +13,8 @@
     "sources": "https://github.com/Nodelll/display-model-optimizer",
     "issues": "https://github.com/Nodelll/display-model-optimizer/issues"
   },
-  "license": "MIT",
+  "contributors": ["gasada-dev"],
+  "license": "MIT AND BSD-3-Clause",
   "environment": "client",
   "entrypoints": {
     "client": [

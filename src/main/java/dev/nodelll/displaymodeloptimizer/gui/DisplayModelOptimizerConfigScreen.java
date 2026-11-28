@@ -8,6 +8,7 @@ import java.net.URI;
 import java.util.EnumMap;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
@@ -32,6 +33,12 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
     private Page page = Page.GENERAL;
     private int left, contentWidth, top;
     private boolean saveError;
+
+    public static void openFromGame(Minecraft client) {
+        if (client.level != null && client.gui.screen() == null) {
+            client.gui.setScreen(new DisplayModelOptimizerConfigScreen(null));
+        }
+    }
 
     public DisplayModelOptimizerConfigScreen(Screen parent) {
         super(Component.translatable("display_model_optimizer.config.title"));

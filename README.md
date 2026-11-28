@@ -4,6 +4,10 @@
 
 # Display Model Optimizer
 
+Fork by gasada-dev of the [original mod by Nodelll](https://github.com/Nodelll/display-model-optimizer).
+
+Press **K** in a world to open settings, change the model distance (0–1024 blocks), and save. Zero restores the original distance. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
+
 **Client-side rendering optimization for Minecraft display models.**
 
 [Русский](README.ru.md) · [Download](https://github.com/Nodelll/display-model-optimizer/releases) · [Report a bug](https://github.com/Nodelll/display-model-optimizer/issues) · [Build status](https://github.com/Nodelll/display-model-optimizer/actions)
@@ -148,4 +152,4 @@ Thanks to the authors and contributors of these projects:
 
 Generative AI was used to produce the implementation, documentation, translations and icon. The mod does not use AI at runtime. Its source is available for review and contributions.
 
-Maintained by **Nodelll**. Licensed under [MIT](LICENSE).
+Nodelll's original work is licensed under MIT. Fork contributions by gasada-dev are licensed under BSD-3-Clause. Keep both copyright notices when redistributing the fork. [License terms](LICENSE)

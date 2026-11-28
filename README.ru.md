@@ -4,6 +4,10 @@
 
 # Display Model Optimizer
 
+Форк gasada-dev. Автор оригинального мода — [Nodelll](https://github.com/Nodelll/display-model-optimizer).
+
+Во время игры нажмите **K**, измените «Дальность моделей» (0–1024 блока) и сохраните. При 0 используется исходная дальность. Клавишу можно переназначить в настройках управления Minecraft. Настройка действует на отрисовку `item_display` и `block_display` у этого игрока.
+
 **Клиентская оптимизация отрисовки моделей display-сущностей в Minecraft.**
 
 [English](README.md) · [Скачать](https://github.com/Nodelll/display-model-optimizer/releases) · [Сообщить об ошибке](https://github.com/Nodelll/display-model-optimizer/issues) · [Сборки](https://github.com/Nodelll/display-model-optimizer/actions)
@@ -150,4 +154,4 @@ python3 build.py
 
 Код, документация, переводы и логотип создавались с использованием генеративного ИИ. Во время игры мод не использует ИИ. Исходники открыты для проверки и доработки.
 
-Автор и сопровождающий проекта — **Nodelll**. Лицензия — [MIT](LICENSE).
+Оригинальный код Nodelll распространяется по MIT, доработки gasada-dev — по BSD-3-Clause. При распространении форка сохраняйте оба уведомления об авторских правах. [Лицензии](LICENSE)
