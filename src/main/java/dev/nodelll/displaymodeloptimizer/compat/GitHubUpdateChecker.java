@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
 
 /** Invoked only by Mod Menu, on its update-checking worker and with its user preferences. */
 public final class GitHubUpdateChecker implements UpdateChecker {
-    private static final URI FEED = URI.create("https://api.github.com/repos/Nodelll/display-model-optimizer/releases?per_page=100");
+    private static final URI FEED = URI.create("https://api.github.com/repos/gasada-dev/display-model-optimizer/releases?per_page=100");
     private static final int MAX_RESPONSE = 2 * 1024 * 1024;
 
     @Override

@@ -4,7 +4,7 @@
 
 ## Features
 
-- **Persistent block geometry cache, new in 0.8.0:** reuses supported block-display geometry across frames, with bounded storage and invalidation on resource, world and settings changes. Requires optional **Fabric Renderer API 17.0.16+**.
+- **Persistent block geometry cache, new in 0.8.0:** reuses supported block-display geometry across frames, with bounded storage and invalidation on resource, world and settings changes. Requires optional **Fabric Renderer API 17.0.14+**.
 - **Per-frame block model caching:** reuses preparation of identical supported block models within each frame. Unsupported renderer state follows the original path.
 - **Faster draw-group lookups:** reduces lookup work when preparing models for rendering.
 - **Off-screen culling:** uses known model bounds to skip displays outside the camera view. Works without Entity Culling.
@@ -50,7 +50,7 @@ These are results from one PC and one synthetic arena. Time and weather were not
 
 ## Возможности
 
-- **Межкадровый кэш геометрии, новое в 0.8.0:** повторно использует геометрию поддерживаемых моделей блоков между кадрами. Объём ограничен, предусмотрен сброс при изменении ресурсов, мира и настроек. Требует необязательный **Fabric Renderer API 17.0.16+**.
+- **Межкадровый кэш геометрии, новое в 0.8.0:** повторно использует геометрию поддерживаемых моделей блоков между кадрами. Объём ограничен, предусмотрен сброс при изменении ресурсов, мира и настроек. Требует необязательный **Fabric Renderer API 17.0.14+**.
 - **Кэширование моделей на кадр:** повторно использует подготовку одинаковых поддерживаемых моделей блоков в пределах кадра. Неподдерживаемые данные рендерера обрабатываются исходным способом.
 - **Ускоренный поиск групп:** сокращает затраты на поиск при подготовке моделей к отрисовке.
 - **Отсечение вне кадра:** использует известные границы моделей, чтобы пропускать дисплеи за пределами обзора камеры. Работает без Entity Culling.

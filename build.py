@@ -17,8 +17,8 @@ VERSION = "0.8.0+mc26.3"
 DEPENDENCIES = [
     ("asm.jar", "https://maven.fabricmc.net/org/ow2/asm/asm/9.11/asm-9.11.jar",
      "5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676"),
-    ("fabric-renderer-api.jar", "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-renderer-api-v1/17.0.16+79385d0b5d/fabric-renderer-api-v1-17.0.16+79385d0b5d.jar",
-     "424ed34187cdcdf58c705dcf8ed670fa7125f722395d089f11e2c80645f198cd"),
+    ("fabric-renderer-api.jar", "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-renderer-api-v1/17.0.14+2ce735b802/fabric-renderer-api-v1-17.0.14+2ce735b802.jar",
+     "c8f3f0b6a0ca10500250f42437c9d8a53e1bd73ab457214ca4a6dc36f4255ee6"),
     ("asm-tree.jar", "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.11/asm-tree-9.11.jar",
      "da8ad24d0bf7efb0674a906f59a7d441692b641718371f3bce6762b191a169fd"),
     ("fabric-loader.jar", "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.19.5/fabric-loader-0.19.5.jar",

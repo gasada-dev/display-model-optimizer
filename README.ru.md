@@ -10,7 +10,7 @@
 
 **Клиентская оптимизация отрисовки моделей display-сущностей в Minecraft.**
 
-[English](README.md) · [Скачать](https://github.com/Nodelll/display-model-optimizer/releases) · [Сообщить об ошибке](https://github.com/Nodelll/display-model-optimizer/issues) · [Сборки](https://github.com/Nodelll/display-model-optimizer/actions)
+[English](README.md) · [Скачать](https://github.com/gasada-dev/display-model-optimizer/releases) · [Сообщить об ошибке](https://github.com/Nodelll/display-model-optimizer/issues) · [Сборки](https://github.com/Nodelll/display-model-optimizer/actions)
 
 Display Model Optimizer сокращает повторную работу при отрисовке `item_display` и `block_display`. Мод подходит для декораций, кастомной мебели, витрин и других мест с большим количеством моделей в одиночных мирах и на серверах.
 
@@ -33,13 +33,13 @@ Display Model Optimizer сокращает повторную работу пр�
 | Fabric Loader | **0.19.5 или новее** |
 | Java | **25** |
 | Entity Culling | Необязателен; нужен для скрытия за блоками. Проверена версия **1.11.3** для Minecraft 26.3. |
-| Mod Menu | Необязателен; нужен для экрана настроек. Проверена версия **21.0.0**. |
+| Mod Menu | Необязательная интеграция с меню модов. Проверена версия **21.0.0**. |
 
-Мод устанавливается на **клиент**. Кэширование моделей, ускоренный поиск групп и ограничение дальности работают без Entity Culling. Fabric API необязателен; новый межкадровый кэш геометрии требует **Fabric Renderer API 17.0.16+**. Остальные функции доступны без него.
+Мод устанавливается на **клиент**. Кэширование моделей, ускоренный поиск групп и ограничение дальности работают без Entity Culling. Fabric API необязателен; новый межкадровый кэш геометрии требует **Fabric Renderer API 17.0.14+**. Остальные функции доступны без него.
 
 ## Установка и настройки
 
-1. Скачать JAR из раздела [Releases](https://github.com/Nodelll/display-model-optimizer/releases).
+1. Скачать JAR из раздела [Releases](https://github.com/gasada-dev/display-model-optimizer/releases).
 2. Удалить предыдущую версию из папки `mods`, поместить туда новый JAR и перезапустить Minecraft.
 3. Открыть **Mod Menu → Display Model Optimizer** либо вручную изменить `config/display-model-optimizer.properties` и перезапустить игру.
 

@@ -10,7 +10,7 @@ Press **K** in a world to open settings, change the model distance (1–50 block
 
 **Client-side rendering optimization for Minecraft display models.**
 
-[Русский](README.ru.md) · [Download](https://github.com/Nodelll/display-model-optimizer/releases) · [Report a bug](https://github.com/Nodelll/display-model-optimizer/issues) · [Build status](https://github.com/Nodelll/display-model-optimizer/actions)
+[Русский](README.ru.md) · [Download](https://github.com/gasada-dev/display-model-optimizer/releases) · [Report a bug](https://github.com/Nodelll/display-model-optimizer/issues) · [Build status](https://github.com/Nodelll/display-model-optimizer/actions)
 
 Display Model Optimizer reduces repeated rendering work for `item_display` and `block_display` entities. It is designed for decorative builds, custom furniture, showcases and other areas containing many display models, in singleplayer or on servers.
 
@@ -33,13 +33,13 @@ Display Model Optimizer reduces repeated rendering work for `item_display` and `
 | Fabric Loader | **0.19.5 or later** |
 | Java | **25** |
 | Entity Culling | Optional; required for occlusion. Tested with **1.11.3** for Minecraft 26.3. |
-| Mod Menu | Optional; required for the settings screen. Tested with **21.0.0**. |
+| Mod Menu | Optional settings menu integration. Tested with **21.0.0**. |
 
-Install the mod on the **client**. Model caching, draw lookups and the distance limit work without Entity Culling. Fabric API is optional; the new persistent geometry cache needs **Fabric Renderer API 17.0.16+**. Other features work without it.
+Install the mod on the **client**. Model caching, draw lookups and the distance limit work without Entity Culling. Fabric API is optional; the new persistent geometry cache needs **Fabric Renderer API 17.0.14+**. Other features work without it.
 
 ## Installation and settings
 
-1. Download the JAR from [Releases](https://github.com/Nodelll/display-model-optimizer/releases).
+1. Download the JAR from [Releases](https://github.com/gasada-dev/display-model-optimizer/releases).
 2. Remove the previous version from your instance's `mods` folder, place the new JAR there and restart Minecraft.
 3. Open **Mod Menu → Display Model Optimizer**, or edit `config/display-model-optimizer.properties` manually and restart the game.
 

@@ -9,9 +9,9 @@
     "Nodelll"
   ],
   "contact": {
-    "homepage": "https://github.com/Nodelll/display-model-optimizer",
-    "sources": "https://github.com/Nodelll/display-model-optimizer",
-    "issues": "https://github.com/Nodelll/display-model-optimizer/issues"
+    "homepage": "https://github.com/gasada-dev/display-model-optimizer",
+    "sources": "https://github.com/gasada-dev/display-model-optimizer",
+    "issues": "https://github.com/gasada-dev/display-model-optimizer/issues"
   },
   "contributors": ["gasada-dev"],
   "license": "MIT AND GPL-3.0-only",
@@ -39,9 +39,9 @@
   "custom": {
     "modmenu": {
       "links": {
-        "display_model_optimizer.link.releases": "https://github.com/Nodelll/display-model-optimizer/releases",
-        "display_model_optimizer.link.changelog": "https://github.com/Nodelll/display-model-optimizer/blob/main/CHANGELOG.md",
-        "display_model_optimizer.link.guide": "https://github.com/Nodelll/display-model-optimizer#installation-and-settings"
+        "display_model_optimizer.link.releases": "https://github.com/gasada-dev/display-model-optimizer/releases",
+        "display_model_optimizer.link.changelog": "https://github.com/gasada-dev/display-model-optimizer/blob/main/CHANGELOG.md",
+        "display_model_optimizer.link.guide": "https://github.com/gasada-dev/display-model-optimizer#installation-and-settings"
       },
       "update_checker": true
     }

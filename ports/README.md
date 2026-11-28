@@ -4,23 +4,23 @@ DMO **0.8.0-beta.1** adds separate client builds for **Minecraft 26.2** and **Mi
 
 ## Installation
 
-Download the JAR for your exact Minecraft version from [the prerelease](https://github.com/Nodelll/display-model-optimizer/releases/tag/v0.8.0-beta.1), and put it into the client's `mods` directory. Install only one DMO JAR.
+Download the JAR for your exact Minecraft version from [the prerelease](https://github.com/gasada-dev/display-model-optimizer/releases), and put it into the client's `mods` directory. Install only one DMO JAR.
 
 | Minecraft | DMO JAR suffix | Runtime | Fabric Loader | Optional dependencies used for verification |
 | --- | --- | --- | --- | --- |
-| **26.2** | `+mc26.2.jar` | **Java 25** | **0.19.5+** | Fabric API **0.161.0+26.2**, Mod Menu **20.0.3**, Entity Culling **1.11.3**, Sodium **0.9.2** |
-| **1.21.11** | `+mc1.21.11.jar` | **Java 21** | **0.19.5+** | Fabric API **0.141.6+1.21.11**, Mod Menu **17.0.1**, Entity Culling **1.11.3**, Sodium **0.8.14** |
+| **26.2** | `+mc26.2.jar` | **Java 25** | **0.19.5+** | Fabric API **0.152.1+26.2**, Mod Menu **20.0.3**, Entity Culling **1.11.3**, Sodium **0.9.2** |
+| **1.21.11** | `+mc1.21.11.jar` | **Java 21** | **0.19.5+** | Fabric API **0.140.0+1.21.11**, Mod Menu **17.0.1**, Entity Culling **1.11.3**, Sodium **0.8.14** |
 
 Use dependency builds for the same Minecraft version. Fabric API enables persistent geometry caching; Entity Culling enables opaque-block occlusion; Mod Menu provides the settings screen. They remain optional. Configuration is also available in `config/display-model-optimizer.properties`.
 
-The default additional display distance is **18 blocks**. Set `displayRenderDistance=0` to retain the original Minecraft/server range. Disabling DMO restores the original rendering paths.
+The default additional display distance is **18 blocks**. The maximum configurable distance is **50 blocks**. Disabling DMO restores the original rendering paths.
 
 ## Version-specific implementation
 
 | Function | Minecraft 26.2 | Minecraft 1.21.11 |
 | --- | --- | --- |
 | Per-frame block preparation cache | `BlockModelRenderState` snapshots for supported vanilla output | Seed-42 vanilla model-part collection during drawing, scoped to queued block-display commands |
-| Persistent block geometry cache | FRAPI **14.1.4+** model-space mesh replay | FRAPI **8.0.3+** model-emission wrapper, before Indigo/Sodium redirects drawing |
+| Persistent block geometry cache | FRAPI **14.0.1+** model-space mesh replay | FRAPI **8.0.0+** model-emission wrapper, before Indigo/Sodium redirects drawing |
 | Draw-group lookup optimization | Supported by this version's draw-group pipeline | Not installed: 1.21.11 has a different pipeline and lacks the corresponding lookup target; its two advanced lookup settings are hidden |
 | Distance limit and item-model off-screen culling | Supported | Supported |
 | Optional Entity Culling bridge | Uses model bounds where available | Uses model bounds where available |

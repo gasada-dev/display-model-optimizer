@@ -20,7 +20,7 @@ It reduces CPU model conversion work. Each display still has its own render stat
 - LRU capacity defaults to **1024 entries**, controlled by `modelCacheLimit`. A separate hard budget limits stored meshes to **65536 quads**. Sodium 0.9.2 uses 144 bytes of packed data per quad, so this is approximately **9 MiB of quad arrays**, plus entries and renderer overhead.
 - Models above **4096 quads** receive bounded skip markers and use ordinary emission after their first encounter. Zero capacity disables storage. Markers count towards the entry limit.
 
-The new optimization needs **Fabric Renderer API 17.0.16 or newer**, supplied by the tested Fabric API **0.163.0+26.3** installation. It works through the API; Sodium is optional. Offline mesh verification uses Sodium **0.9.2**. Without a supported renderer API, the optional mixin is skipped and existing DMO features remain available.
+The new optimization needs **Fabric Renderer API 17.0.14 or newer**, available in Fabric API **0.160.5+26.3**. It works through the API; Sodium is optional. Offline mesh verification uses Sodium **0.9.2**. Without a supported renderer API, the optional mixin is skipped and existing DMO features remain available.
 
 ## Settings
 

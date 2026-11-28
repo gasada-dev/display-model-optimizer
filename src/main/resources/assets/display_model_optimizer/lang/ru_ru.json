@@ -42,5 +42,5 @@
   "display_model_optimizer.option.offscreen": "Скрывать модели вне кадра",
   "display_model_optimizer.option.offscreen.tooltip": "Использовать реальные границы item_display и block_display для отсечения вне поля зрения камеры. Работает без Entity Culling. Неизвестные и анимированные модели остаются видимыми.",
   "display_model_optimizer.option.cache_geometry": "Кэш геометрии block_display",
-  "display_model_optimizer.option.cache_geometry.tooltip": "Повторно использует преобразованную геометрию block_display между кадрами. Требуется Fabric Renderer API 17.0.16+. Модели без ключа геометрии готовятся обычным способом. Сброс при смене ресурсов, мира и графики."
+  "display_model_optimizer.option.cache_geometry.tooltip": "Повторно использует преобразованную геометрию block_display между кадрами. Требуется Fabric Renderer API. Модели без ключа геометрии готовятся обычным способом. Сброс при смене ресурсов, мира и графики."
 }

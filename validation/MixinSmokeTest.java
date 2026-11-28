@@ -48,6 +48,10 @@ public final class MixinSmokeTest {
         advancePhase.invoke(null, MixinEnvironment.Phase.DEFAULT);
         IMixinTransformer transformer = (IMixinTransformer) MixinEnvironment.getCurrentEnvironment().getActiveTransformer();
         if (transformer == null) throw new AssertionError("Mixin transformer was not initialized");
+        checkAdditionalTarget(transformer, game, "net.minecraft.client.Options", (original, patched) ->
+                require(hookCalls(method(patched, "load"), "dmo$registerDistanceKey") == 1, "Missing key registration"));
+        checkAdditionalTarget(transformer, game, "net.minecraft.client.Minecraft", (original, patched) ->
+                require(hookCalls(method(patched, "handleKeybinds"), "dmo$openDistanceSettings") == 1, "Missing distance shortcut"));
         checkAdditionalTarget(transformer, game, "net.minecraft.client.renderer.entity.EntityRenderer", (oldClass, newClass) -> {
             require(calls(method(oldClass, "shouldRender"), "net/minecraft/client/renderer/culling/Frustum", "isVisible")
                     == calls(method(newClass, "shouldRender"), "net/minecraft/client/renderer/culling/Frustum", "isVisible"),

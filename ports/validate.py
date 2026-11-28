@@ -20,6 +20,13 @@ def java():
     return os.environ.get('DISPLAY_MODEL_OPTIMIZER_JAVA') or str(Path(os.environ['JAVA_HOME']) / 'bin/java')
 
 def run(command, log):
+    # Windows limits the process command line to 32767 characters. Loom's
+    # classpath may exceed that on a fresh installation with long cache paths.
+    if os.name == 'nt':
+        args_file = log.with_suffix('.args')
+        args_file.write_text('\n'.join('"' + str(arg).replace('\\', '\\\\').replace('"', '\\"') + '"'
+                                       for arg in command[1:]), encoding='utf-8')
+        command = [command[0], '@' + str(args_file)]
     result = subprocess.run(list(map(str, command)), cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     log.write_text(result.stdout, encoding='utf-8')
     if result.returncode:
@@ -126,13 +133,15 @@ def main(target, integration_only=False):
     indigo = next(p for p in nested if p.name.startswith('fabric-renderer-indigo-'))
     base = next(p for p in nested if p.name.startswith('fabric-api-base-'))
     hooks = {
+        'options':('net/minecraft/client/Options',[]),
         '00-entity-renderer':('net/minecraft/client/renderer/entity/EntityRenderer',[]),
         'display':('net/minecraft/world/entity/Display',[PREFIX+'DisplayDistancePolicy#isOutside=1']),
         'display-renderer':('net/minecraft/client/renderer/entity/DisplayRenderer',[PREFIX+'culling/DisplayOcclusion#bounds=2']),
         'item':('net/minecraft/client/renderer/entity/DisplayRenderer$ItemDisplayRenderer',[PREFIX+'culling/DisplayOcclusion#captureItem=1']),
         'block':('net/minecraft/client/renderer/entity/DisplayRenderer$BlockDisplayRenderer',[PREFIX+'culling/DisplayOcclusion#captureBlock=1']),
         'frame':('net/minecraft/client/renderer/GameRenderer',[PREFIX+'BlockDisplayModelCache#beginFrame=1',PREFIX+'BlockDisplayModelCache#finishFrame=1']),
-        'reload':('net/minecraft/client/Minecraft',[PREFIX+'GeometryCacheLifecycle#invalidate=1']),
+        'reload':('net/minecraft/client/Minecraft',[PREFIX+'GeometryCacheLifecycle#invalidate=1',
+                  PREFIX+'gui/DisplayModelOptimizerConfigScreen#openFromGame=1']),
     }
     if target == '26.2':
         hooks.update({'group':('net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group',[PREFIX+'DrawLookupIndex#findFirst=1']),
@@ -141,8 +150,7 @@ def main(target, integration_only=False):
     else:
         hooks.update({'parts':('net/minecraft/client/renderer/block/ModelBlockRenderer',[PREFIX+'BlockDisplayModelCache#collect=1']),
                       'command':('net/minecraft/client/renderer/SubmitNodeStorage$BlockSubmit',[PREFIX+'LegacyDisplayScope#submitting=1']),
-                      'draw':('net/minecraft/client/renderer/feature/BlockFeatureRenderer',[PREFIX+'LegacyDisplayScope#rendering=2']),
-                      'reload':('net/minecraft/client/Minecraft',[PREFIX+'GeometryCacheLifecycle#invalidate=1'])})
+                      'draw':('net/minecraft/client/renderer/feature/BlockFeatureRenderer',[PREFIX+'LegacyDisplayScope#rendering=2'])})
     prod_config = json.loads(zipfile.ZipFile(jar).read('display-model-optimizer.mixins.json'))
     gui_owner = 'net/minecraft/client/gui/screens/Screen'
     wrapper = 'extractRenderStateWithTooltipAndSubtitles' if target=='26.2' else 'renderWithTooltipAndSubtitles'

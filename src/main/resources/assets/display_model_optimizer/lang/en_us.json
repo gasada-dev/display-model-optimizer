@@ -42,5 +42,5 @@
   "display_model_optimizer.option.offscreen": "Hide off-screen models",
   "display_model_optimizer.option.offscreen.tooltip": "Use actual model bounds to skip item_display and block_display outside the camera view. Works without Entity Culling. Unknown or animated model bounds remain visible.",
   "display_model_optimizer.option.cache_geometry": "Persistent block geometry cache",
-  "display_model_optimizer.option.cache_geometry.tooltip": "Reuse converted block_display geometry across frames. Requires Fabric Renderer API 17.0.16+. Models without a geometry key use normal preparation. Clear on resource reload, world or graphics changes."
+  "display_model_optimizer.option.cache_geometry.tooltip": "Reuse converted block_display geometry across frames. Requires Fabric Renderer API. Models without a geometry key use normal preparation. Clear on resource reload, world or graphics changes."
 }

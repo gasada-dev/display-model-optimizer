@@ -51,8 +51,8 @@
   ],
   [
     "fabric-api-base.jar",
-    "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f5d/fabric-api-base-2.0.6+fcdff87f5d.jar",
-    "88485b1edbcb642fa28b8f53e173835b19f6b6e49aa5b088e3fe16653ef67a13"
+    "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api-base/2.0.6+fcdff87f02/fabric-api-base-2.0.6+fcdff87f02.jar",
+    "75b7f29e4332bd9b3eedd56d6008281824de7de681dd4e313a99b43c8a677b5c"
   ],
   [
     "netty-buffer-4.2.16.Final.jar",

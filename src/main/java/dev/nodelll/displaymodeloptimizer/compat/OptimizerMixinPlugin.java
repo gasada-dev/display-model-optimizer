@@ -14,7 +14,7 @@ public final class OptimizerMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (!mixin.endsWith(".FabricBlockGeometryMixin")) return true;
         return FabricLoader.getInstance().getModContainer("fabric-renderer-api-v1").map(mod -> {
-            try { return mod.getMetadata().getVersion().compareTo(Version.parse("17.0.16")) >= 0; }
+            try { return mod.getMetadata().getVersion().compareTo(Version.parse("17.0.14")) >= 0; }
             catch (VersionParsingException e) { return false; }
         }).orElse(false);
     }
