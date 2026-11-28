@@ -7,6 +7,7 @@ public record SettingsValues(boolean enabled, int minimumListSize, int verifyEve
                              boolean cacheBlockDisplayModels, int modelCacheLimit, int displayRenderDistance,
                              boolean cullOccludedDisplays, boolean cullOffscreenDisplays,
                              boolean cacheBlockDisplayGeometry) {
+    public static final int MAX_DISPLAY_DISTANCE = 50;
     public static final SettingsValues DEFAULTS = new SettingsValues(true, 32, 256, true, 1024, 18, true, true, true);
     public static final Set<String> KEYS = Set.of("enabled", "minimumListSize", "verifyEvery",
             "cacheBlockDisplayModels", "modelCacheLimit", "displayRenderDistance", "cullOccludedDisplays", "cullOffscreenDisplays",
@@ -39,7 +40,7 @@ public record SettingsValues(boolean enabled, int minimumListSize, int verifyEve
         minimumListSize = clamp(minimumListSize, 65536);
         verifyEvery = clamp(verifyEvery, 1048576);
         modelCacheLimit = clamp(modelCacheLimit, 16384);
-        displayRenderDistance = clamp(displayRenderDistance, 1024);
+        displayRenderDistance = displayRenderDistance <= 0 ? MAX_DISPLAY_DISTANCE : Math.min(displayRenderDistance, MAX_DISPLAY_DISTANCE);
     }
 
     public static SettingsValues from(Properties values) {

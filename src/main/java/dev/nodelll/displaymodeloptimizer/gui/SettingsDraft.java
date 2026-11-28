@@ -6,7 +6,7 @@ import java.util.EnumMap;
 /** Edits stay local until the user saves; an invalid draft cannot become runtime settings. */
 public final class SettingsDraft {
     public enum NumberOption {
-        DISTANCE("distance", 1024), MODEL_LIMIT("model_limit", 16384),
+        DISTANCE("distance", SettingsValues.MAX_DISPLAY_DISTANCE), MODEL_LIMIT("model_limit", 16384),
         MINIMUM_SIZE("minimum_size", 65536), VERIFY_EVERY("verify_every", 1048576);
         public final String key;
         public final int maximum;
@@ -46,7 +46,8 @@ public final class SettingsDraft {
     public boolean valid(NumberOption option) {
         String input = text(option);
         if (input == null || !input.matches("[0-9]{1,7}")) return false;
-        return Integer.parseInt(input) <= option.maximum;
+        int value = Integer.parseInt(input);
+        return value <= option.maximum && (option != NumberOption.DISTANCE || value > 0);
     }
 
     public boolean isValid() {

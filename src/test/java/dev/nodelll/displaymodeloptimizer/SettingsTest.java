@@ -53,14 +53,14 @@ public final class SettingsTest {
             SettingsStore.save(file, draft.values());
             check(!SettingsStore.load(file).cacheBlockDisplayGeometry(), "Geometry switch survives save and reload");
             SettingsStore.save(file, wanted);
-            for (String invalid : new String[]{"", "-1", "3.2", "x", "9999999", "1025"}) {
+            for (String invalid : new String[]{"", "-1", "3.2", "x", "9999999", "51", "0"}) {
                 draft.text(NumberOption.DISTANCE, invalid);
                 check(!draft.isValid(), "Reject invalid distance: " + invalid);
                 try { draft.values(); throw new AssertionError("Invalid draft accepted"); }
                 catch (IllegalStateException expected) { assertions++; }
             }
-            draft.text(NumberOption.DISTANCE, "0");
-            check(draft.isValid(), "Zero distance is valid");
+            draft.text(NumberOption.DISTANCE, "1");
+            check(draft.isValid(), "One block is valid");
             for (NumberOption option : NumberOption.values()) {
                 draft.text(option, Integer.toString(option.maximum));
                 check(draft.valid(option), "Maximum boundary is valid");
@@ -80,7 +80,9 @@ public final class SettingsTest {
             malformedNumbers.setProperty("displayRenderDistance", "9999");
             SettingsValues normalized = SettingsValues.from(malformedNumbers);
             check(normalized.minimumListSize() == 32 && normalized.modelCacheLimit() == 0
-                    && normalized.displayRenderDistance() == 1024, "Bad manual values fall back or clamp");
+                    && normalized.displayRenderDistance() == 50, "Bad manual values fall back or clamp");
+            malformedNumbers.setProperty("displayRenderDistance", "0");
+            check(SettingsValues.from(malformedNumbers).displayRenderDistance() == 50, "Legacy unlimited distance uses 50 blocks");
             Files.writeString(file, "customNote=\\uNOTX\n");
             byte[] before = Files.readAllBytes(file);
             try { SettingsStore.save(file, wanted); throw new AssertionError("Malformed file overwritten"); }

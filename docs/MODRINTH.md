@@ -8,7 +8,7 @@
 - **Per-frame block model caching:** reuses preparation of identical supported block models within each frame. Unsupported renderer state follows the original path.
 - **Faster draw-group lookups:** reduces lookup work when preparing models for rendering.
 - **Off-screen culling:** uses known model bounds to skip displays outside the camera view. Works without Entity Culling.
-- **Configurable display distance:** adds a limit of **18 blocks by default**. Set it to **0** to preserve the original Minecraft/server range.
+- **Configurable display distance:** adds a limit of **18 blocks by default**. The maximum is **50 blocks**.
 
 **Entity Culling is optional** and is needed for hiding supported models behind opaque blocks. Model caching, faster lookups, the distance limit and off-screen culling work independently. **Fabric API is optional**; its Renderer API is needed for the persistent geometry cache. **Mod Menu is optional** and provides the settings screen; configuration is also available in `config/display-model-optimizer.properties`.
 
@@ -54,7 +54,7 @@ These are results from one PC and one synthetic arena. Time and weather were not
 - **Кэширование моделей на кадр:** повторно использует подготовку одинаковых поддерживаемых моделей блоков в пределах кадра. Неподдерживаемые данные рендерера обрабатываются исходным способом.
 - **Ускоренный поиск групп:** сокращает затраты на поиск при подготовке моделей к отрисовке.
 - **Отсечение вне кадра:** использует известные границы моделей, чтобы пропускать дисплеи за пределами обзора камеры. Работает без Entity Culling.
-- **Настраиваемая дальность:** дополнительное ограничение **18 блоков по умолчанию**. Значение **0** сохраняет исходную дальность Minecraft и сервера.
+- **Настраиваемая дальность:** дополнительное ограничение **18 блоков по умолчанию**. Максимум — **50 блоков**.
 
 **Entity Culling необязателен** и нужен для скрытия поддерживаемых моделей за непрозрачными блоками. Кэширование, ускоренный поиск групп, ограничение дальности и отсечение вне кадра работают самостоятельно. **Fabric API необязателен**; его Renderer API нужен для межкадрового кэша геометрии. **Mod Menu необязателен** и предоставляет экран настроек; конфигурацию также можно изменить в `config/display-model-optimizer.properties`.
 

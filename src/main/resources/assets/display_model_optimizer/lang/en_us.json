@@ -12,7 +12,7 @@
   "display_model_optimizer.option.occlusion.tooltip": "Uses the installed Entity Culling mod. Supplies item_display and block_display model bounds so fully occluded decorations can be hidden behind opaque blocks. Glass follows Entity Culling's transparency rules. Unknown bounds retain visibility.",
   "display_model_optimizer.config.ec_missing": "Entity Culling is required for occlusion",
   "display_model_optimizer.option.distance": "Display render distance",
-  "display_model_optimizer.option.distance.tooltip": "0–1024 blocks, default: 18. 0 keeps the original distance. For example, 18 hides item_display and block_display beyond 18 blocks; they appear as you approach. Text displays retain their original range.",
+  "display_model_optimizer.option.distance.tooltip": "1–50 blocks, default: 18. For example, 18 hides item_display and block_display beyond 18 blocks; they appear as you approach. Text displays retain their original range.",
   "display_model_optimizer.option.model_limit": "Model cache limit",
   "display_model_optimizer.option.model_limit.tooltip": "0–16384 model combinations. Default: 1024. Limits the per-frame model cache and persistent geometry cache separately. 0 disables both.",
   "display_model_optimizer.option.minimum_size": "Draw index threshold",

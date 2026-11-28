@@ -6,7 +6,7 @@
 
 Fork by gasada-dev of the [original mod by Nodelll](https://github.com/Nodelll/display-model-optimizer).
 
-Press **K** in a world to open settings, change the model distance (0–1024 blocks), and save. Zero restores the original distance. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
+Press **K** in a world to open settings, change the model distance (1–50 blocks), and save. Older settings of zero or over 50 use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
 
 **Client-side rendering optimization for Minecraft display models.**
 
@@ -45,7 +45,7 @@ Install the mod on the **client**. Model caching, draw lookups and the distance 
 
 If DMO Benchmark 1.1.0 was installed for the alpha tests, remove its helper JAR after testing: it requires the exact alpha build and is a separate companion, not part of the stable mod.
 
-**The default maximum display range is 18 blocks.** Increase `displayRenderDistance` for more distant models, or set it to **0** to keep the original game/server range. The limit applies to both `item_display` and `block_display`.
+**The default maximum display range is 18 blocks.** Increase `displayRenderDistance` up to **50 blocks** for more distant models. The limit applies to both `item_display` and `block_display`.
 
 Off-screen culling uses Minecraft's normal camera frustum and works independently of Entity Culling. The new `cullOffscreenDisplays` option is enabled by default and is separate from `cullOccludedDisplays`. Actual model extents, transformations and conservative interpolation bounds determine visibility. See [culling details](docs/CULLING.md).
 
