@@ -152,4 +152,4 @@ Thanks to the authors and contributors of these projects:
 
 Generative AI was used to produce the implementation, documentation, translations and icon. The mod does not use AI at runtime. Its source is available for review and contributions.
 
-Nodelll's original work is licensed under MIT. Fork contributions by gasada-dev are licensed under BSD-3-Clause. Keep both copyright notices when redistributing the fork. [License terms](LICENSE)
+Nodelll's original work is licensed under MIT. Fork contributions by gasada-dev are licensed under GPL-3.0-only. When distributing the fork as a JAR, retain both copyright notices and make the corresponding source available under the terms of GPLv3. [License terms](LICENSE)
