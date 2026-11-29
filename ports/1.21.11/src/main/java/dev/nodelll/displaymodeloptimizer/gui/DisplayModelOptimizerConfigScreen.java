@@ -112,7 +112,8 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
         Tooltip tooltip = Tooltip.create(Component.translatable(option.key + ".tooltip"));
         box.setTooltip(tooltip);
         Component label = Component.translatable(option.key);
-        StringWidget labelWidget = addRenderableWidget(new StringWidget(left, top + row * 22 + 5, label, font));
+        StringWidget labelWidget = addRenderableWidget(new StringWidget(left, top + row * 22 + 5,
+                font.width(label), font.lineHeight, label, font));
         labelWidget.setTooltip(tooltip);
         fields.put(option, box);
         box.setResponder(value -> {
