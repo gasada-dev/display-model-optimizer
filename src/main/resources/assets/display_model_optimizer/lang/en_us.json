@@ -1,5 +1,5 @@
 {
-  "key.display_model_optimizer.distance": "Adjust display model distance",
+  "key.display_model_optimizer.open_settings": "Adjust display model distance",
   "modmenu.nameTranslation.display_model_optimizer": "Display Model Optimizer",
   "modmenu.descriptionTranslation.display_model_optimizer": "Optimizes item_display and block_display rendering with model caching, distance limits, off-screen culling, and optional occlusion through Entity Culling.",
   "modmenu.summaryTranslation.display_model_optimizer": "Optimizes item_display and block_display rendering with model caching, distance limits, off-screen culling, and optional occlusion through Entity Culling.",

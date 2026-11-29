@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package dev.nodelll.displaymodeloptimizer;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 
 public final class DisplayDistanceKey {
-    // GLFW_KEY_K. Minecraft's Controls screen manages rebinding.
     public static final KeyMapping OPEN_SETTINGS =
-            new KeyMapping("key.display_model_optimizer.distance", 75, KeyMapping.Category.MISC);
+            new KeyMapping("key.display_model_optimizer.open_settings", InputConstants.KEY_UP, KeyMapping.Category.MISC);
 
     private DisplayDistanceKey() {}
 }

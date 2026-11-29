@@ -6,7 +6,7 @@
 
 Fork by gasada-dev of the [original mod by Nodelll](https://github.com/Nodelll/display-model-optimizer).
 
-Press **K** in a world to open settings, change the model distance (1–50 blocks), and save. Older settings of zero or over 50 use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
+Press **↑** in a world to open settings, change the model distance (1–50 blocks), and save. Older settings of zero or over 50 use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
 
 **Client-side rendering optimization for Minecraft display models.**
 
