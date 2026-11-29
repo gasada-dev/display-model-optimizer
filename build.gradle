@@ -1,17 +1,25 @@
+import groovy.json.JsonSlurper
+
 plugins {
     id 'java'
 }
 
 group = 'dev.nodelll'
-version = '0.8.2+mc26.3'
+version = new JsonSlurper().parse(file('src/main/resources/fabric.mod.json'), 'UTF-8').version
 
 tasks.register('prepareDependencies', Exec) {
-    commandLine 'python3', 'build.py', '--deps-only'
+    commandLine providers.environmentVariable('DISPLAY_MODEL_OPTIMIZER_PYTHON').getOrElse('python3'),
+            'build.py', '--deps-only'
 }
 
 dependencies {
     compileOnly fileTree(dir: 'build/deps', include: '*.jar')
     testImplementation fileTree(dir: 'build/deps', include: '*.jar')
+}
+
+tasks.named('test', Test) {
+    // The standalone Java checks run through the JavaExec tasks wired into check.
+    failOnNoDiscoveredTests = false
 }
 
 java {

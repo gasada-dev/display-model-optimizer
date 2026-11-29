@@ -1,6 +1,6 @@
 # Persistent geometry cache for block displays
 
-Released in **0.8.0**, Minecraft **26.3**. The same production implementation was measured in the **0.8.0-alpha.1** test build before release.
+This guide describes the geometry cache on Minecraft 26.3. [Version-specific rendering paths](../ports/README.md)
 
 ## What it saves
 
@@ -48,7 +48,7 @@ CPU preparation timings use the actual Fabric `VanillaBlockModelPartEncoder` wit
 
 ## In-game comparison
 
-1. Install the 0.8.0 JAR and keep the same renderer, resource pack, resolution and other DMO settings.
+1. Install the JAR matching your Minecraft version and keep the same renderer, resource pack, resolution and other DMO settings.
 2. Use a scene with many visible `block_display` entities; keep the camera fixed. Set the extra distance limit to 0 so the same entities remain visible in both modes.
 3. Compare only `cacheBlockDisplayGeometry=false` and `true`, leaving the master switch on. Warm up each mode and use an **off → on → on → off** sequence with equal measurement times.
 4. Check opaque, translucent, tinted and animated block textures, transformed displays, changing block states, F3+T, world switches and settings changes. Repeat with the intended shader pack.

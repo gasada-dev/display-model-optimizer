@@ -1,6 +1,11 @@
+import groovy.json.JsonSlurper
+
 def sourceRoot = rootProject.projectDir.parentFile
 def targetMinecraft = project.name == 'mc26_2' ? '26.2' : '1.21.11'
 def targetJava = targetMinecraft == '26.2' ? 25 : 21
+def sourceMetadata = new JsonSlurper().parse(new File(sourceRoot, 'src/main/resources/fabric.mod.json'), 'UTF-8')
+def sourceVersion = sourceMetadata.version
+version = sourceVersion.split('\\+mc', 2)[0] + '+mc' + targetMinecraft
 def generated = layout.buildDirectory.dir('generated/dmo-java')
 base { archivesName = 'display-model-optimizer' }
 tasks.register('preparePortSources', Sync) {
@@ -26,7 +31,7 @@ processResources {
     inputs.property('targetMinecraft', targetMinecraft)
     inputs.property('version', version)
     filesMatching('fabric.mod.json') {
-        filter { line -> line.replace('0.8.2+mc26.3', project.version.toString()).replace('"26.3"', '"' + targetMinecraft + '"')
+        filter { line -> line.replace(sourceVersion, project.version.toString()).replace('"' + sourceMetadata.depends.minecraft + '"', '"' + targetMinecraft + '"')
             .replace('>=25', '>=' + targetJava).replace('>=21.0.0', targetMinecraft == '26.2' ? '>=20.0.0' : '>=17.0.0') }
     }
     filesMatching('display-model-optimizer.mixins.json') {

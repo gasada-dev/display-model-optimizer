@@ -1,23 +1,23 @@
 # Testing notes
 
-The current implementation targets Minecraft 26.3, Fabric Loader 0.19.5 or later, and Java 25.
+The primary build targets Minecraft 26.3. Separate builds target Minecraft 26.2 and 1.21.11. [Port builds and checks](../ports/README.md)
 
 ## Automated build checks
 
 Run `python3 build.py` with JDK 25. The build executes:
 
-| Check | Assertions in 0.8.0 |
+| Check | Coverage |
 | --- | ---: |
-| Draw lookup equivalence and fallback | 180346 |
-| Model cache ownership, lifetime and distance | 28 |
-| Settings, validation and configuration transfer | 76 |
-| Model bounds and actual Entity Culling scene checks | 9614 |
-| GitHub updates: version order, Minecraft compatibility, channels and malformed feeds | 33 |
-| Actual Minecraft frustum with cached model boxes, camera turns and custom-model extents | 236 |
-| Actual Minecraft screen background order, double-blur guard and 128 frame resets | 135 |
-| Persistent geometry cache: weighted LRU, capacity, randomized parity and lifecycle | 7365 |
+| Draw lookup equivalence and fallback | Index equivalence, collisions and fallback |
+| Model cache ownership, lifetime and distance | Ownership, lifetime and isolation |
+| Settings, validation and configuration transfer | Saving, migration and clamping |
+| Model bounds and actual Entity Culling scene checks | Bounds and occlusion fixtures |
+| GitHub updates: version order, Minecraft compatibility, channels and malformed feeds | Release feed selection |
+| Actual Minecraft frustum with cached model boxes, camera turns and custom-model extents | Bounds and camera frustum |
+| Actual Minecraft screen background order, double-blur guard and 128 frame resets | Screen rendering and blur |
+| Persistent geometry cache: weighted LRU, capacity, randomized parity and lifecycle | Replay and eviction |
 
-GitHub Actions runs this build and publishes the resulting JAR as a workflow artifact. The authorized `Release 0.8.0:` commit on main runs a dependent publishing job only after build and renderer checks pass; it publishes stable `v0.8.0` with the tested JAR and its SHA-256 file.
+GitHub Actions uploads the 26.3 JAR and the separately validated port JARs as workflow artifacts. [Stable release procedure](../CONTRIBUTING.md#publishing-a-stable-release)
 
 CI also runs `python3 validation/run_geometry_checks.py`. It downloads checksum-pinned validation dependencies, verifies existing transformations without Fabric Renderer API, repeats the checks alongside the real Entity Culling mixins, then applies the actual FRAPI wrapper overwrite and DMO geometry redirect together. Actual Sodium 0.9.2 meshes are used for 129 packed-output, metadata, caller-transform, random-seed, model-identity, invalidation and bypass assertions. No graphical client is started.
 
@@ -27,17 +27,17 @@ Add `--benchmark` to that command to time ordinary Minecraft baked-quad conversi
 
 ## Additional offline verification
 
-`validation/MixinSmokeTest.java` was run with the official Minecraft 26.3 client, Sponge Mixin 0.8.7 and ASM 9.11 under Java 25. It applies ten project mixin components to nine Minecraft classes, checks method stacks and original operations, and instantiates a transformed model state to exercise the generated accessors and independent model copies.
+`validation/MixinSmokeTest.java` was run with the official Minecraft 26.3 client, Sponge Mixin 0.8.7 and ASM 9.11 under Java 25. It checks the rendering mixins and settings shortcut against the game bytecode, verifies method stacks and original operations, and instantiates a transformed model state to exercise the generated accessors and independent model copies.
 
-The same harness also applies the original EntityRendererMixin and WorldRendererMixin from Entity Culling 1.11.3. For 0.7.0 it was run both without Entity Culling and alongside the original Entity Culling mixins. It verifies that the optional bridge hooks apply only when provided, vanilla frustum checks remain present, and frustum eligibility uses its own switch. The combined run covers one additional Minecraft target (LevelExtractor). `validation/ModMenuSmokeTest.java` was rerun for 0.7.0: it resolves the official Mod Menu 21.0.0 API, creates the configuration factory and update checker, and confirms that the integration does not register factories/checkers or modpack badges for other mods. These standalone harnesses are separate from the default Python build and require their supporting launcher/ASM classpath.
+The harness runs with and without the original Entity Culling mixins. It verifies that the optional bridge hooks apply only when provided, vanilla frustum checks remain present, and frustum eligibility uses its own switch. The combined run covers one additional Minecraft target (LevelExtractor). `validation/ModMenuSmokeTest.java` was rerun for 0.7.0: it resolves the official Mod Menu 21.0.0 API, creates the configuration factory and update checker, and confirms that the integration does not register factories/checkers or modpack badges for other mods. These standalone harnesses are separate from the default Python build and require their supporting launcher/ASM classpath.
 
 `DisplayFrustumTest` also ran with Entity Culling, Mod Menu and Fabric Loader JARs excluded from its runtime classpath. It uses the official Minecraft Frustum and the production cached AABB conversion; it does not launch a Minecraft client.
 
 The bounds checks use the actual OcclusionCulling backend for opaque-wall, transparent-cell, window, wall-edge and opposite-side cases. They are fixtures, rather than a launched Minecraft world.
 
-## In-game validation
+## Historical in-game validation
 
-Two user-submitted complete **48-phase** runs on **15 October 2026** tested the same production classes in **0.8.0-alpha.1**, without shaders and with **Complementary Unbound r5.9.3, High preset**. Each completed all ten automatic in-game checks, including actual resource-reload invalidation. Full results, methodology, raw phase CSVs and limits are linked from the [README](../README.md#performance-tests). Release verification compares production class bytes with that measured build.
+Two user-submitted complete **48-phase** runs on **15 October 2026** tested the same production classes in **0.8.0-alpha.1**, without shaders and with **Complementary Unbound r5.9.3, High preset**. Each completed all ten automatic in-game checks, including actual resource-reload invalidation. Full results, methodology, raw phase CSVs and limits are linked from the [README](../README.md#performance-tests). The matching release and benchmark build are recorded in the [historical validation report](../VALIDATION.json).
 
 These runs do not complete every manual scenario. Useful additional cases include:
 

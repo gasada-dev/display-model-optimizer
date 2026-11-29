@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 DEPS = ROOT / "build" / "deps"
 CLASSES = ROOT / "build" / "classes"
 TEST_CLASSES = ROOT / "build" / "test-classes"
-VERSION = "0.8.2+mc26.3"
+RESOURCES = ROOT / "src" / "main" / "resources"
+VERSION = json.loads((RESOURCES / "fabric.mod.json").read_text(encoding="utf-8"))["version"]
 DEPENDENCIES = [
     ("asm.jar", "https://maven.fabricmc.net/org/ow2/asm/asm/9.11/asm-9.11.jar",
      "5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676"),
@@ -113,10 +114,9 @@ def main():
                          "Manifest-Version: 1.0\r\nFabric-Loom-Remap: false\r\n\r\n")
         for path in sorted(CLASSES.rglob("*.class")):
             add_file(archive, path, path.relative_to(CLASSES).as_posix())
-        resources = ROOT / "src" / "main" / "resources"
-        for path in sorted(resources.rglob("*")):
+        for path in sorted(RESOURCES.rglob("*")):
             if path.is_file():
-                add_file(archive, path, path.relative_to(resources).as_posix())
+                add_file(archive, path, path.relative_to(RESOURCES).as_posix())
         add_file(archive, ROOT / "LICENSE", "LICENSE")
     with zipfile.ZipFile(output) as archive:
         metadata = json.loads(archive.read("fabric.mod.json"))

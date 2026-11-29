@@ -6,20 +6,18 @@
 
 Fork by gasada-dev of the [original mod by Nodelll](https://github.com/Nodelll/display-model-optimizer).
 
-Press **↑** in a world to open settings, change the model distance (1–50 blocks), and save. Older settings of zero or over 50 use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
+Press **↑** in a world to open settings, change the model distance (1–50 blocks), and save. Older numeric settings of zero or below, or above 50, use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
 
 **Client-side rendering optimization for Minecraft display models.**
 
-[Русский](README.ru.md) · [Download](https://github.com/gasada-dev/display-model-optimizer/releases) · [Report a bug](https://github.com/Nodelll/display-model-optimizer/issues) · [Build status](https://github.com/Nodelll/display-model-optimizer/actions)
+[Русский](README.ru.md) · [Download](https://github.com/gasada-dev/display-model-optimizer/releases/latest) · [Report a bug](https://github.com/gasada-dev/display-model-optimizer/issues) · [Build status](https://github.com/gasada-dev/display-model-optimizer/actions)
 
 Display Model Optimizer reduces repeated rendering work for `item_display` and `block_display` entities. It is designed for decorative builds, custom furniture, showcases and other areas containing many display models, in singleplayer or on servers.
-
-**Prerelease ports:** Minecraft **26.2** and **1.21.11** builds are available separately as **0.8.0-beta.1**. See [dependencies, version-specific behavior and build instructions](ports/README.md). The stable build and FPS results below target **26.3**.
 
 ## Features
 
 - **Block model caching:** prepares identical supported block models once per frame.
-- **Persistent block geometry cache (0.8.0):** reuses converted geometry across frames for visible block displays through optional Fabric Renderer API.
+- **Persistent block geometry cache:** reuses converted geometry across frames for visible block displays through optional Fabric Renderer API.
 - **Faster draw-group lookups:** reduces the cost of grouping models for rendering.
 - **Configurable display distance:** an additional render-distance limit of **18 blocks by default**.
 - **Off-screen culling:** actual model bounds let Minecraft skip item and block displays outside the camera view, independently of Entity Culling.
@@ -27,33 +25,29 @@ Display Model Optimizer reduces repeated rendering work for `item_display` and `
 
 ## Requirements
 
-| Component | Version / role |
-| --- | --- |
-| Minecraft | **26.3** |
-| Fabric Loader | **0.19.5 or later** |
-| Java | **25** |
-| Entity Culling | Optional; required for occlusion. Tested with **1.11.3** for Minecraft 26.3. |
-| Mod Menu | Optional settings menu integration. Tested with **21.0.0**. |
+| Minecraft | Java | Fabric API tested for persistent geometry caching |
+| --- | --- | --- |
+| **26.3** | 25 | 0.160.5+26.3 |
+| **26.2** | 25 | 0.152.1+26.2 |
+| **1.21.11** | 21 | 0.140.0+1.21.11 |
 
-Install the mod on the **client**. Model caching, draw lookups and the distance limit work without Entity Culling. Fabric API is optional; the new persistent geometry cache needs **Fabric Renderer API 17.0.14+**. Other features work without it.
+All three client builds require **Fabric Loader 0.19.5 or newer**. Fabric API is optional. Entity Culling enables occlusion behind blocks and Mod Menu adds access to settings from the mod list. Faster draw-group lookups are available on 26.3 and 26.2. [Port compatibility and build instructions](ports/README.md)
 
 ## Installation and settings
 
-1. Download the JAR from [Releases](https://github.com/gasada-dev/display-model-optimizer/releases).
+1. Download one JAR matching your Minecraft version from the [latest stable release](https://github.com/gasada-dev/display-model-optimizer/releases/latest).
 2. Remove the previous version from your instance's `mods` folder, place the new JAR there and restart Minecraft.
-3. Open **Mod Menu → Display Model Optimizer**, or edit `config/display-model-optimizer.properties` manually and restart the game.
-
-If DMO Benchmark 1.1.0 was installed for the alpha tests, remove its helper JAR after testing: it requires the exact alpha build and is a separate companion, not part of the stable mod.
+3. Press **↑** in a world. Settings are also available through **Mod Menu → Display Model Optimizer** and in `config/display-model-optimizer.properties`.
 
 **The default maximum display range is 18 blocks.** Increase `displayRenderDistance` up to **50 blocks** for more distant models. The limit applies to both `item_display` and `block_display`.
 
-Off-screen culling uses Minecraft's normal camera frustum and works independently of Entity Culling. The new `cullOffscreenDisplays` option is enabled by default and is separate from `cullOccludedDisplays`. Actual model extents, transformations and conservative interpolation bounds determine visibility. See [culling details](docs/CULLING.md).
+Off-screen culling uses Minecraft's normal camera frustum and works independently of Entity Culling. The `cullOffscreenDisplays` option is enabled by default and is separate from `cullOccludedDisplays`. Actual model extents, transformations and conservative interpolation bounds determine visibility. See [culling details](docs/CULLING.md).
 
 The occlusion option uses the installed Entity Culling mod. Visibility follows its transparency rules; full opaque blocks can hide models, while glass and invisible barriers do not count as opaque walls. Animated item models, moving display entities and models with unknown bounds may remain visible.
 
 ## Performance tests
 
-Two complete **48-phase** singleplayer runs were recorded on **15 October 2026**, using **DMO 0.8.0-alpha.1** and **DMO Benchmark 1.1.0**, with and without **Complementary Unbound r5.9.3, High preset**. The High preset was reported by the tester; Iris confirms the shader pack and whether shaders are enabled. Release **0.8.0** promotes the measured implementation; the release verification compares its production class bytes with the tested build.
+Two complete **48-phase** singleplayer runs were recorded on **15 October 2026**, using **DMO 0.8.0-alpha.1** and **DMO Benchmark 1.1.0**, with and without **Complementary Unbound r5.9.3, High preset**. The High preset was reported by the tester; Iris confirms the shader pack and whether shaders are enabled. These historical measurements apply to the tested Minecraft 26.3 setup.
 
 ### Test setup and method
 
@@ -137,9 +131,9 @@ To select a particular Java executable, set `DISPLAY_MODEL_OPTIMIZER_JAVA`. A Gr
 
 ## Status and testing
 
-**0.8.0 is a stable release for Minecraft 26.3.** Automated checks cover draw lookup equivalence, cache ownership and lifetime, configuration transfer, bounds calculations and scenes using the real Entity Culling backend. The renamed mixins have also been applied to official Minecraft 26.3 bytecode alongside the original Entity Culling mixins.
+Automated checks cover draw lookup equivalence, cache ownership and lifetime, configuration transfer, bounds calculations and scenes using the real Entity Culling backend. The renamed mixins have also been applied to official Minecraft 26.3 bytecode alongside the original Entity Culling mixins.
 
-Two full in-game runs with and without Complementary Unbound r5.9.3 High are recorded above. Automated checks and these runs do not establish compatibility with every modpack, custom model or shader pack. See [testing notes](docs/TESTING.md) and [validation details](VALIDATION.json).
+Two full in-game runs with and without Complementary Unbound r5.9.3 High are recorded above. Automated checks and these runs do not establish compatibility with every modpack, custom model or shader pack. See [testing notes](docs/TESTING.md) and [historical validation report](VALIDATION.json).
 
 ## Credits
 

@@ -11,9 +11,9 @@ Download the JAR for your exact Minecraft version from [the latest stable releas
 | **26.2** | `+mc26.2.jar` | **Java 25** | **0.19.5+** | Fabric API **0.152.1+26.2**, Mod Menu **20.0.3**, Entity Culling **1.11.3**, Sodium **0.9.2** |
 | **1.21.11** | `+mc1.21.11.jar` | **Java 21** | **0.19.5+** | Fabric API **0.140.0+1.21.11**, Mod Menu **17.0.1**, Entity Culling **1.11.3**, Sodium **0.8.14** |
 
-Use dependency builds for the same Minecraft version. Fabric API enables persistent geometry caching; Entity Culling enables opaque-block occlusion; Mod Menu provides the settings screen. They remain optional. Configuration is also available in `config/display-model-optimizer.properties`.
+Use dependencies built for the same Minecraft version. Fabric API enables persistent geometry caching, Entity Culling enables occlusion behind blocks, and Mod Menu adds a shortcut from the mod list. All three are optional. Press **↑** in a world or edit `config/display-model-optimizer.properties`.
 
-The default additional display distance is **18 blocks**. The maximum configurable distance is **50 blocks**. Disabling DMO restores the original rendering paths.
+The default additional display distance is **18 blocks**. Choose **1–50 blocks**. Old numeric values of zero or below, or above 50, load as 50. Disabling DMO restores the original rendering paths.
 
 ## Version-specific implementation
 

@@ -38,7 +38,7 @@ def run(command, log):
 def fetch(path, url, digest, algorithm='sha256'):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(url, headers={'User-Agent':'DisplayModelOptimizer-port-validation/0.8.0 (github.com/Nodelll/display-model-optimizer)'})
+        request = urllib.request.Request(url, headers={'User-Agent':'DisplayModelOptimizer-port-validation (github.com/gasada-dev/display-model-optimizer)'})
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(request, timeout=60) as response: path.write_bytes(response.read())
