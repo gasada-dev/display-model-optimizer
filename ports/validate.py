@@ -80,7 +80,7 @@ def check_jar(jar, target, version):
         assert d['id'] == 'display_model_optimizer' and d['version'] == version
         assert d['depends']['minecraft'] == target and d['environment'] == 'client'
         assert d['depends']['java'] == ('>=25' if target=='26.2' else '>=21')
-        assert d['authors'] == ['Nodelll']
+        assert d['authors'] == ['gasada', 'Nodelll']
         forbidden = ('net/minecraft/','net/fabricmc/','org/spongepowered/','org/objectweb/','it/unimi/','com/terraformersmc/','com/google/','dev/tr7zw/')
         for n in z.namelist():
             assert not n.startswith(forbidden), 'Bundled dependency: ' + n

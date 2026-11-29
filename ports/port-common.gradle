@@ -26,7 +26,7 @@ processResources {
     inputs.property('targetMinecraft', targetMinecraft)
     inputs.property('version', version)
     filesMatching('fabric.mod.json') {
-        filter { line -> line.replace('0.8.1+mc26.3', project.version.toString()).replace('"26.3"', '"' + targetMinecraft + '"')
+        filter { line -> line.replace('0.8.2+mc26.3', project.version.toString()).replace('"26.3"', '"' + targetMinecraft + '"')
             .replace('>=25', '>=' + targetJava).replace('>=21.0.0', targetMinecraft == '26.2' ? '>=20.0.0' : '>=17.0.0') }
     }
     filesMatching('display-model-optimizer.mixins.json') {

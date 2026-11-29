@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -111,7 +112,11 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
                 Component.translatable(option.key));
         box.setMaxLength(7);
         box.setValue(draft.text(option));
-        box.setTooltip(Tooltip.create(Component.translatable(option.key + ".tooltip")));
+        Tooltip tooltip = Tooltip.create(Component.translatable(option.key + ".tooltip"));
+        box.setTooltip(tooltip);
+        Component label = Component.translatable(option.key);
+        StringWidget labelWidget = addRenderableWidget(new StringWidget(left, top + row * 22 + 5, label, font));
+        labelWidget.setTooltip(tooltip);
         fields.put(option, box);
         box.setResponder(value -> {
             draft.text(option, value);
@@ -123,16 +128,19 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
 
     private void addProjectLinks() {
         int buttonWidth = (contentWidth - 6) / 2;
-        addLink("display_model_optimizer.link.project", ProjectLinks.HOME, left, top + 66, buttonWidth);
-        addLink("display_model_optimizer.link.issues", ProjectLinks.ISSUES, left + buttonWidth + 6, top + 66, buttonWidth);
-        addLink("display_model_optimizer.link.releases", ProjectLinks.RELEASES, left, top + 88, buttonWidth);
-        addLink("display_model_optimizer.link.guide", ProjectLinks.GUIDE, left + buttonWidth + 6, top + 88, buttonWidth);
+        addLink("display_model_optimizer.link.project", ProjectLinks.HOME, left, top + 53, buttonWidth);
+        addLink("display_model_optimizer.link.issues", ProjectLinks.ISSUES, left + buttonWidth + 6, top + 53, buttonWidth);
+        addLink("display_model_optimizer.link.releases", ProjectLinks.DOWNLOAD, left, top + 75, buttonWidth);
+        addLink("display_model_optimizer.link.guide", ProjectLinks.GUIDE, left + buttonWidth + 6, top + 75, buttonWidth);
+        addLink("display_model_optimizer.link.overview", ProjectLinks.OVERVIEW, left, top + 97, contentWidth)
+                .setTooltip(Tooltip.create(Component.translatable("display_model_optimizer.link.overview.tooltip")));
     }
 
-    private void addLink(String key, String url, int x, int y, int buttonWidth) {
+    private Button addLink(String key, String url, int x, int y, int buttonWidth) {
         Button button = addRenderableWidget(Button.builder(Component.translatable(key),
                 ConfirmLinkScreen.confirmLink(this, URI.create(url))).bounds(x, y, buttonWidth, 20).build());
         button.setTooltip(Tooltip.create(Component.literal(url)));
+        return button;
     }
 
     private void updateValidation() {
@@ -158,17 +166,9 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
         // Extracting it again requests a second blur in the same frame.
         var text = graphics.textRenderer();
         text.accept(TextAlignment.CENTER, width / 2, 14, title);
-        if (page == Page.GENERAL) {
-            text.accept(TextAlignment.LEFT, left, top + 93, Component.translatable(SettingsDraft.NumberOption.DISTANCE.key));
-        } else if (page == Page.ADVANCED) {
-            int row = 0;
-            for (SettingsDraft.NumberOption option : SettingsDraft.NumberOption.values()) {
-                if (option != SettingsDraft.NumberOption.DISTANCE)
-                    text.accept(TextAlignment.LEFT, left, top + row++ * 22 + 5, Component.translatable(option.key));
-            }
-        } else {
+        if (page == Page.ABOUT) {
             text.accept(TextAlignment.CENTER, width / 2, top, Component.translatable("display_model_optimizer.about.version", version(ProjectLinks.MOD_ID)));
-            text.accept(TextAlignment.CENTER, width / 2, top + 14, Component.translatable("display_model_optimizer.about.author", "Nodelll"));
+            text.accept(TextAlignment.CENTER, width / 2, top + 14, Component.translatable("display_model_optimizer.about.author", authors()));
             text.accept(TextAlignment.CENTER, width / 2, top + 28,
                     Component.translatable(EntityCullingCompat.available() ? "display_model_optimizer.about.ec_present" : "display_model_optimizer.about.ec_absent",
                             version("entityculling")).withStyle(EntityCullingCompat.available() ? ChatFormatting.GREEN : ChatFormatting.GRAY));
@@ -185,6 +185,14 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
         if (OptimizerSettings.isDisabledForSession()) status = Component.translatable("display_model_optimizer.config.session_disabled").withStyle(ChatFormatting.RED);
         if (saveError) status = Component.translatable("display_model_optimizer.config.save_failed").withStyle(ChatFormatting.RED);
         return status;
+    }
+
+    private static String authors() {
+        return FabricLoader.getInstance().getModContainer(ProjectLinks.MOD_ID)
+                .map(container -> container.getMetadata().getAuthors().stream()
+                        .map(net.fabricmc.loader.api.metadata.Person::getName)
+                        .collect(java.util.stream.Collectors.joining(", ")))
+                .orElse("");
     }
 
     private static String version(String id) {

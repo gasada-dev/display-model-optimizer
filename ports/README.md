@@ -1,10 +1,10 @@
-# Fabric prerelease ports
+# Fabric builds for 26.2 and 1.21.11
 
-DMO **0.8.0-beta.1** adds separate client builds for **Minecraft 26.2** and **Minecraft 1.21.11**. These builds are prereleases. The stable Minecraft 26.3 build remains 0.8.0.
+The stable release includes separate client JARs for **Minecraft 26.3**, **26.2** and **1.21.11**.
 
 ## Installation
 
-Download the JAR for your exact Minecraft version from [the prerelease](https://github.com/gasada-dev/display-model-optimizer/releases), and put it into the client's `mods` directory. Install only one DMO JAR.
+Download the JAR for your exact Minecraft version from [the latest stable release](https://github.com/gasada-dev/display-model-optimizer/releases/latest), and put it into the client's `mods` directory. Install only one DMO JAR.
 
 | Minecraft | DMO JAR suffix | Runtime | Fabric Loader | Optional dependencies used for verification |
 | --- | --- | --- | --- | --- |
@@ -50,11 +50,11 @@ On Windows use `gradlew.bat`, and set `DISPLAY_MODEL_OPTIMIZER_JAVA21` to the Ja
 
 Validation runs the shared cache/configuration/bounds/version-feed tests against each game's libraries. It transforms the actual production JAR against the target Minecraft classes, including **intermediary names on Java 21** for 1.21.11, checks optional-dependency absence and real Entity Culling/Indigo/Sodium mixin combinations, and compares replayed geometry using each target's real Sodium mesh implementation. Dependencies used by the standalone checks are checksum-pinned. No Minecraft or dependency classes are bundled in the mod.
 
-**No new in-game FPS measurements are claimed for these ports.** The performance tables in the main README describe Minecraft **26.3** only. Opening a world, testing resource-pack reload, transformed/custom block displays, item animations and shader packs on the target game remain important prerelease checks.
+**No new in-game FPS measurements are claimed for these ports.** The performance tables in the main README describe Minecraft **26.3** only. Opening a world, testing resource-pack reload, transformed/custom block displays, item animations and shader packs on the target game remain important in-game checks.
 
 ## По-русски
 
-Это **pre-release 0.8.0-beta.1** с отдельными JAR для **Minecraft 26.2** и **1.21.11**. Для 26.2 нужна **Java 25**, для 1.21.11 — **Java 21**. В обоих случаях требуется **Fabric Loader 0.19.5 или новее**. Устанавливайте один DMO JAR и зависимости именно для своей версии Minecraft; проверенные версии указаны в таблице выше.
+В стабильном релизе есть отдельные JAR для **Minecraft 26.3**, **26.2** и **1.21.11**. Для 26.2 нужна **Java 25**, для 1.21.11 — **Java 21**. В обоих случаях требуется **Fabric Loader 0.19.5 или новее**. Устанавливайте один DMO JAR и зависимости именно для своей версии Minecraft; проверенные версии указаны в таблице выше.
 
 В 1.21.11 кэш подготовки перенесён на сбор частей модели во время отрисовки, а кэш геометрии подключён перед рендерингом Indigo/Sodium. Хуки поиска draw-групп из 26.x в этой версии отсутствуют, поэтому соответствующая оптимизация не устанавливается, а её настройки скрыты. В 26.2 сохранён современный путь подготовки моделей, с адаптацией границ display и перезагрузки ресурсов под её API.
 
