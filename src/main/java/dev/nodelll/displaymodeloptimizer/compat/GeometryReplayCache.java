@@ -1,6 +1,7 @@
 package dev.nodelll.displaymodeloptimizer.compat;
 
 import dev.nodelll.displaymodeloptimizer.GeometryCache;
+import dev.nodelll.displaymodeloptimizer.debug.DebugMetrics;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh;
@@ -43,6 +44,8 @@ public final class GeometryReplayCache {
     private Renderer renderer;
     private boolean cutoutLeaves;
 
+    public int quadCount() { return meshes.weight(); }
+
     public void emit(FabricBlockStateModel model, QuadEmitter output, BlockAndTintGetter level,
                      BlockPos pos, BlockState state, RandomSource random, Predicate<Direction> cullTest,
                      long seed, Renderer currentRenderer, boolean leaves, long currentGeneration, int limit) {
@@ -66,6 +69,7 @@ public final class GeometryReplayCache {
         }
         Key cacheKey = new Key(model, state, key);
         Cached cached = meshes.get(cacheKey);
+        DebugMetrics.geometryLookup(cached != null && cached != OVERSIZED);
         Mesh geometry;
         if (cached == null) {
             MutableMesh builder = renderer.mutableMesh();

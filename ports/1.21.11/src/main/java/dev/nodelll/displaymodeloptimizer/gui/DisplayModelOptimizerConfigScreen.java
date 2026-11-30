@@ -3,6 +3,7 @@ package dev.nodelll.displaymodeloptimizer.gui;
 import dev.nodelll.displaymodeloptimizer.OptimizerSettings;
 import dev.nodelll.displaymodeloptimizer.ProjectLinks;
 import dev.nodelll.displaymodeloptimizer.compat.EntityCullingCompat;
+import dev.nodelll.displaymodeloptimizer.debug.DebugReport;
 import java.io.IOException;
 import java.net.URI;
 import java.util.EnumMap;
@@ -33,6 +34,7 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
     private Page page = Page.GENERAL;
     private int left, contentWidth, top;
     private boolean saveError;
+    private Component exportStatus;
 
     public static void openFromGame(Minecraft client) {
         if (client.level != null && client.screen == null) {
@@ -52,11 +54,12 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
         saveButton = null;
         contentWidth = Math.min(440, width - 32);
         left = (width - contentWidth) / 2;
-        top = 68;
+        top = 60;
         int tabWidth = (contentWidth - 12) / 3;
         for (Page tab : Page.values()) {
             Button button = addRenderableWidget(Button.builder(Component.translatable(tab.key), pressed -> {
                 page = tab;
+                exportStatus = null;
                 rebuildWidgets();
             }).bounds(left + tab.ordinal() * (tabWidth + 6), 34, tabWidth, 20).build());
             button.active = page != tab;
@@ -68,6 +71,7 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
                     .withTooltip(value -> Tooltip.create(Component.translatable("display_model_optimizer.option.cache_geometry.tooltip")))
                     .create(left, top + 22, contentWidth, 20, Component.translatable("display_model_optimizer.option.cache_geometry"),
                             (button, value) -> draft.cacheGeometry(value))).setValue(draft.cacheGeometry());
+            addDebugOptions(2);
         }
         if (page == Page.ABOUT) addProjectLinks();
         int buttonWidth = (contentWidth - 12) / 3;
@@ -101,7 +105,52 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
                 .withTooltip(value -> Tooltip.create(Component.translatable("display_model_optimizer.option.occlusion.tooltip")))
                 .create(left, top + 66, contentWidth, 20, Component.translatable("display_model_optimizer.option.occlusion"),
                         (button, value) -> draft.occlusion(value))).setValue(draft.occlusion());
-        addNumber(SettingsDraft.NumberOption.DISTANCE, 4);
+        addRenderableWidget(CycleButton.booleanBuilder(option("unlimited"), option("limited"), draft.unlimitedDistance())
+                .withTooltip(value -> Tooltip.create(option("distance_mode.tooltip")))
+                .create(left, top + 88, contentWidth, 20, option("distance_mode"), (button, value) -> {
+                    draft.unlimitedDistance(value);
+                    rebuildWidgets();
+                }));
+        if (!draft.unlimitedDistance()) addNumber(SettingsDraft.NumberOption.DISTANCE, 5);
+    }
+
+    private void addDebugOptions(int row) {
+        int y = top + row * 22;
+        addRenderableWidget(CycleButton.onOffBuilder(draft.debugHud())
+                .withTooltip(value -> Tooltip.create(option("debug_hud.tooltip")))
+                .create(left, y, contentWidth, 20, option("debug_hud"), (button, value) -> draft.debugHud(value)));
+        Component exportLabel = option("debug_export");
+        int buttonWidth = Math.min(font.width(exportLabel) + 20, contentWidth / 2);
+        EditBox path = new EditBox(font, left + buttonWidth + 6, y + 23, contentWidth - buttonWidth - 6, 18,
+                option("debug_path"));
+        path.setMaxLength(32767);
+        path.setHint(option("debug_path_empty"));
+        path.setEditable(false);
+        updateReportPath(path);
+        addRenderableWidget(Button.builder(exportLabel, button -> {
+            try {
+                DebugReport.export(minecraft.level != null);
+                updateReportPath(path);
+                exportStatus = option("debug_exported").withStyle(ChatFormatting.GREEN);
+            } catch (IOException | RuntimeException error) {
+                exportStatus = option("debug_export_failed").withStyle(ChatFormatting.RED);
+                System.getLogger("Display Model Optimizer").log(System.Logger.Level.WARNING,
+                        "[Display Model Optimizer] Cannot export debug report", error);
+            }
+        }).bounds(left, y + 22, buttonWidth, 20).tooltip(Tooltip.create(option("debug_export.tooltip"))).build());
+        addRenderableWidget(path);
+    }
+
+    private static void updateReportPath(EditBox box) {
+        var path = DebugReport.lastExport();
+        if (path == null) return;
+        box.setValue(path.toString());
+        box.moveCursorToStart(false);
+        box.setTooltip(Tooltip.create(option("debug_path.tooltip").append("\n").append(path.toString())));
+    }
+
+    private static net.minecraft.network.chat.MutableComponent option(String key) {
+        return Component.translatable("display_model_optimizer.option." + key);
     }
 
     private void addNumber(SettingsDraft.NumberOption option, int row) {
@@ -171,13 +220,14 @@ public final class DisplayModelOptimizerConfigScreen extends Screen {
                             version("entityculling")).withStyle(EntityCullingCompat.available() ? ChatFormatting.GREEN : ChatFormatting.GRAY), width / 2, top + 28, 0xffffffff);
             graphics.drawCenteredString(font, Component.translatable("display_model_optimizer.about.modmenu", version("modmenu")), width / 2, top + 42, 0xffffffff);
         }
-        graphics.drawCenteredString(font, status(), width / 2, height - 48, 0xffffffff);
+        graphics.drawCenteredString(font, status(), width / 2, height - 43, 0xffffffff);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     private Component status() {
         Component status = Component.translatable("display_model_optimizer.config.applies");
         if (draft.occlusion() && !EntityCullingCompat.available()) status = Component.translatable("display_model_optimizer.config.ec_missing");
+        if (page == Page.ADVANCED && exportStatus != null) status = exportStatus;
         if (!draft.isValid()) status = Component.translatable("display_model_optimizer.config.invalid").withStyle(ChatFormatting.RED);
         if (OptimizerSettings.isDisabledForSession()) status = Component.translatable("display_model_optimizer.config.session_disabled").withStyle(ChatFormatting.RED);
         if (saveError) status = Component.translatable("display_model_optimizer.config.save_failed").withStyle(ChatFormatting.RED);

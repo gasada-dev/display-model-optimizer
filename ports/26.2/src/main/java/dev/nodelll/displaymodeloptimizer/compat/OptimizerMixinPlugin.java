@@ -1,5 +1,6 @@
 package dev.nodelll.displaymodeloptimizer.compat;
 
+import dev.nodelll.displaymodeloptimizer.GeometryCacheLifecycle;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
@@ -23,5 +24,7 @@ public final class OptimizerMixinPlugin implements IMixinConfigPlugin {
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String target, ClassNode node, String mixin, IMixinInfo info) {}
-    @Override public void postApply(String target, ClassNode node, String mixin, IMixinInfo info) {}
+    @Override public void postApply(String target, ClassNode node, String mixin, IMixinInfo info) {
+        if (mixin.endsWith(".FabricBlockGeometryMixin")) GeometryCacheLifecycle.onFrapiHookApplied();
+    }
 }

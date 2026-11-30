@@ -14,7 +14,7 @@ public final class SettingsDraft {
     }
 
     private final EnumMap<NumberOption, String> numbers = new EnumMap<>(NumberOption.class);
-    private boolean enabled, cacheModels, occlusion, offscreen, cacheGeometry;
+    private boolean enabled, cacheModels, occlusion, offscreen, cacheGeometry, unlimitedDistance, debugHud;
 
     public SettingsDraft(SettingsValues values) { restore(values); }
     public boolean enabled() { return enabled; }
@@ -27,6 +27,10 @@ public final class SettingsDraft {
     public void occlusion(boolean value) { occlusion = value; }
     public boolean offscreen() { return offscreen; }
     public void offscreen(boolean value) { offscreen = value; }
+    public boolean unlimitedDistance() { return unlimitedDistance; }
+    public void unlimitedDistance(boolean value) { unlimitedDistance = value; }
+    public boolean debugHud() { return debugHud; }
+    public void debugHud(boolean value) { debugHud = value; }
     public String text(NumberOption option) { return numbers.get(option); }
     public void text(NumberOption option, String text) { numbers.put(option, text); }
     public void reset() { restore(SettingsValues.DEFAULTS); }
@@ -37,13 +41,17 @@ public final class SettingsDraft {
         cacheGeometry = values.cacheBlockDisplayGeometry();
         occlusion = values.cullOccludedDisplays();
         offscreen = values.cullOffscreenDisplays();
-        numbers.put(NumberOption.DISTANCE, Integer.toString(values.displayRenderDistance()));
+        debugHud = values.debugHud();
+        unlimitedDistance = values.displayRenderDistance() == SettingsValues.UNLIMITED_DISPLAY_DISTANCE;
+        numbers.put(NumberOption.DISTANCE, Integer.toString(unlimitedDistance
+                ? SettingsValues.DEFAULTS.displayRenderDistance() : values.displayRenderDistance()));
         numbers.put(NumberOption.MODEL_LIMIT, Integer.toString(values.modelCacheLimit()));
         numbers.put(NumberOption.MINIMUM_SIZE, Integer.toString(values.minimumListSize()));
         numbers.put(NumberOption.VERIFY_EVERY, Integer.toString(values.verifyEvery()));
     }
 
     public boolean valid(NumberOption option) {
+        if (option == NumberOption.DISTANCE && unlimitedDistance) return true;
         String input = text(option);
         if (input == null || !input.matches("[0-9]{1,7}")) return false;
         int value = Integer.parseInt(input);
@@ -57,8 +65,9 @@ public final class SettingsDraft {
 
     public SettingsValues values() {
         if (!isValid()) throw new IllegalStateException("Invalid settings draft");
+        int distance = unlimitedDistance ? SettingsValues.UNLIMITED_DISPLAY_DISTANCE : number(NumberOption.DISTANCE);
         return new SettingsValues(enabled, number(NumberOption.MINIMUM_SIZE), number(NumberOption.VERIFY_EVERY),
-                cacheModels, number(NumberOption.MODEL_LIMIT), number(NumberOption.DISTANCE), occlusion, offscreen, cacheGeometry);
+                cacheModels, number(NumberOption.MODEL_LIMIT), distance, occlusion, offscreen, cacheGeometry, debugHud);
     }
 
     private int number(NumberOption option) { return Integer.parseInt(text(option)); }

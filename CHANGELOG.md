@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.1
+
+- Add an Unlimited display distance mode that removes DMO's extra distance cap while keeping its other optimizations active.
+- Use the DMO switch on the General tab to disable all optimizations for comparison without restarting.
+- Add an optional Debug HUD and JSON report export with a copyable file path on the Advanced tab. The HUD is off by default and can run while optimizations are disabled.
+
 ## 0.8.0-beta.1 — Minecraft 26.2 / 1.21.11 prerelease ports — 2026-10-15
 
 - Add independently built Fabric client ports for Minecraft 26.2 (Java 25) and 1.21.11 (Java 21), keeping 26.3 stable at 0.8.0.

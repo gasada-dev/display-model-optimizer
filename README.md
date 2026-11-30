@@ -6,11 +6,11 @@
 
 Fork by gasada-dev of the [original mod by Nodelll](https://github.com/Nodelll/display-model-optimizer).
 
-Press **↑** in a world to open settings, change the model distance (1–50 blocks), and save. Older numeric settings of zero or below, or above 50, use 50 blocks. The shortcut can be rebound in Minecraft's Controls menu. This setting affects local rendering of `item_display` and `block_display`.
+Press **↑** in a world to open settings, choose a model distance from 1–50 blocks or **Unlimited**, and save. The shortcut can be rebound in Minecraft's Controls menu.
 
 **Client-side rendering optimization for Minecraft display models.**
 
-[Русский](README.ru.md) · [Download](https://github.com/gasada-dev/display-model-optimizer/releases/latest) · [Report a bug](https://github.com/gasada-dev/display-model-optimizer/issues) · [Build status](https://github.com/gasada-dev/display-model-optimizer/actions)
+[Русский](README.ru.md) · [Download 0.9 beta](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1) · [Report a bug](https://github.com/gasada-dev/display-model-optimizer/issues) · [Build status](https://github.com/gasada-dev/display-model-optimizer/actions)
 
 Display Model Optimizer reduces repeated rendering work for `item_display` and `block_display` entities. It is designed for decorative builds, custom furniture, showcases and other areas containing many display models, in singleplayer or on servers.
 
@@ -35,11 +35,13 @@ All three client builds require **Fabric Loader 0.19.5 or newer**. Fabric API is
 
 ## Installation and settings
 
-1. Download one JAR matching your Minecraft version from the [latest stable release](https://github.com/gasada-dev/display-model-optimizer/releases/latest).
+1. Download one JAR matching your Minecraft version from the [0.9 beta prerelease](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1).
 2. Remove the previous version from your instance's `mods` folder, place the new JAR there and restart Minecraft.
 3. Press **↑** in a world. Settings are also available through **Mod Menu → Display Model Optimizer** and in `config/display-model-optimizer.properties`.
 
-**The default maximum display range is 18 blocks.** Increase `displayRenderDistance` up to **50 blocks** for more distant models. The limit applies to both `item_display` and `block_display`.
+**The default display range limit is 18 blocks.** Choose **Unlimited** to use Minecraft's display range with the other DMO optimizations active. The limit applies to `item_display` and `block_display`.
+
+For an in-game comparison, turn off **DMO optimizations** in General and save. To see live counters or export a bug report, enable **Debug HUD** in Advanced, save, and return to the world. Reopen Advanced and select **Export debug JSON**. The export path appears beside the button. [Diagnostic fields and export behavior](docs/MOD_MENU.md#debug-hud)
 
 Off-screen culling uses Minecraft's normal camera frustum and works independently of Entity Culling. The `cullOffscreenDisplays` option is enabled by default and is separate from `cullOccludedDisplays`. Actual model extents, transformations and conservative interpolation bounds determine visibility. See [culling details](docs/CULLING.md).
 

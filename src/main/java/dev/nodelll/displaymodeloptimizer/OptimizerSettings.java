@@ -3,6 +3,7 @@ package dev.nodelll.displaymodeloptimizer;
 import java.io.IOException;
 import java.nio.file.Path;
 import dev.nodelll.displaymodeloptimizer.culling.DisplayOcclusion;
+import dev.nodelll.displaymodeloptimizer.debug.DebugMetrics;
 import net.fabricmc.loader.api.FabricLoader;
 
 public final class OptimizerSettings {
@@ -28,6 +29,7 @@ public final class OptimizerSettings {
             DisplayOcclusion.invalidateAll();
         current = values;
         GeometryCacheLifecycle.invalidate();
+        DebugMetrics.reset();
     }
 
     public static synchronized void disableAfterMismatch() {

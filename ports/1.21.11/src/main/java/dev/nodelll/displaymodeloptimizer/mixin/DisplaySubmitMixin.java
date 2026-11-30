@@ -2,6 +2,7 @@ package dev.nodelll.displaymodeloptimizer.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.nodelll.displaymodeloptimizer.LegacyDisplayScope;
+import dev.nodelll.displaymodeloptimizer.OptimizerSettings;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,6 +15,10 @@ public abstract class DisplaySubmitMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitBlock(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/level/block/state/BlockState;III)V"), require = 1, allow = 1)
     private void displayModelOptimizer$tagDisplay(SubmitNodeCollector collector, PoseStack pose, BlockState state,
                                                 int light, int overlay, int outline) {
+        if (!OptimizerSettings.isEnabled()) {
+            collector.submitBlock(pose, state, light, overlay, outline);
+            return;
+        }
         boolean previous = LegacyDisplayScope.submitting(true);
         try { collector.submitBlock(pose, state, light, overlay, outline); }
         finally { LegacyDisplayScope.submitting(previous); }

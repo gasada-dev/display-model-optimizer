@@ -2,6 +2,7 @@ package dev.nodelll.displaymodeloptimizer.mixin;
 
 import dev.nodelll.displaymodeloptimizer.DrawLookupIndex;
 import dev.nodelll.displaymodeloptimizer.OptimizerSettings;
+import dev.nodelll.displaymodeloptimizer.debug.DebugMetrics;
 import java.util.List;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -23,16 +24,23 @@ public abstract class RenderTypeGroupMixin {
     )
     private int displayModelOptimizer$findPreparedDraw(List<?> renderTypes, Object preparedRenderType) {
         var settings = OptimizerSettings.current();
-        if (!OptimizerSettings.isEnabled() || renderTypes.size() < settings.minimumListSize()) {
+        if (!OptimizerSettings.isEnabled()) {
+            displayModelOptimizer$lookup = null;
             return renderTypes.indexOf(preparedRenderType);
         }
-        if (displayModelOptimizer$lookup == null || !displayModelOptimizer$lookup.usesSettings(settings.minimumListSize(), settings.verifyEvery())) {
-            displayModelOptimizer$lookup = new DrawLookupIndex(
-                    settings.minimumListSize(),
-                    settings.verifyEvery(),
-                    OptimizerSettings::disableAfterMismatch
-            );
+        if (renderTypes.size() < settings.minimumListSize()) return renderTypes.indexOf(preparedRenderType);
+        long started = DebugMetrics.startCpu();
+        try {
+            if (displayModelOptimizer$lookup == null || !displayModelOptimizer$lookup.usesSettings(settings.minimumListSize(), settings.verifyEvery())) {
+                displayModelOptimizer$lookup = new DrawLookupIndex(
+                        settings.minimumListSize(),
+                        settings.verifyEvery(),
+                        OptimizerSettings::disableAfterMismatch
+                );
+            }
+            return displayModelOptimizer$lookup.findFirst(renderTypes, preparedRenderType);
+        } finally {
+            DebugMetrics.finishCpu(started);
         }
-        return displayModelOptimizer$lookup.findFirst(renderTypes, preparedRenderType);
     }
 }

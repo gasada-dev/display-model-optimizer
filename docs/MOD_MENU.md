@@ -1,6 +1,6 @@
 # Mod Menu integration
 
-Mod Menu is optional. The settings screen opens with **↑** in a world or through the mod list. See the [supported versions](../README.md#requirements) and the [latest stable release](https://github.com/gasada-dev/display-model-optimizer/releases/latest).
+Mod Menu is optional. The settings screen opens with **↑** in a world or through the mod list. See the [supported versions](../README.md#requirements) and the [0.9 beta downloads](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1).
 
 ## Mod card
 
@@ -21,13 +21,21 @@ The mod is a standalone client optimization tool. Library/deprecated badges, par
 
 | Tab | Contents |
 | --- | --- |
-| General | Main switch, block model cache, off-screen culling, occlusion option, display distance |
-| Advanced | Model cache capacity and geometry cache switch, plus draw-index threshold and verification interval on 26.3 and 26.2 |
+| General | Master switch for DMO optimizations, block model cache, off-screen culling, occlusion option and display distance mode |
+| Advanced | Debug HUD, JSON export and report path, model cache capacity and geometry cache switch, plus draw-index threshold and verification interval on 26.3 and 26.2 |
 | About | Installed versions, authors, Entity Culling status, downloads and the “What the mod does” guide |
 
 Every option has an English/Russian tooltip. Hover a numeric field or its label to see its range and purpose. Vanilla buttons and edit boxes provide keyboard focus and narration; the screen narration also includes the current tab and validation status. Changes stay in a single draft across tabs and resizing. Save validates the entire draft, including hidden fields, and uses the existing atomic settings writer. Cancel and Escape discard edits. Reset changes the draft only.
 
-The configuration has nine properties. Older complete configurations acquire any missing defaults. Off-screen culling works independently of Entity Culling and the occlusion switch. Set a distance of **1–50 blocks**. The default is **18**, and stored numeric values of zero or below, or above 50, load as **50**.
+The default distance cap is **18 blocks**. Choose a limit of **1–50 blocks** or use Minecraft's range with **Unlimited** (`displayRenderDistance=unlimited`). Older numeric values of zero or below, or above 50, still load as **50**.
+
+## Debug HUD
+
+In **Advanced**, turn on **Debug HUD**, save, and return to the world. The panel is off by default and works independently of the DMO master switch. It counts item and block displays that reach the world renderer's visibility check. **Sent to rendering** counts displays with model data passed to the renderer. Distance and frustum counts include Minecraft's own checks. Occlusion counts displays skipped by Entity Culling. A display can also be omitted by other checks, such as chunk visibility.
+
+Cache hits and timing come from the latest sampling interval. Cache memory estimates the vertex payload of the active geometry cache. DMO CPU time is estimated from time spent in instrumented cache and draw lookup paths. Sodium and Iris indicate whether the mod is loaded.
+
+Select **Export debug JSON** in **Advanced**. It creates a new file under `debug/display-model-optimizer/` in the Minecraft instance. The field beside the button shows the path and supports copying. The report contains active settings, mod and runtime versions, and the latest sample if the HUD collected one in the current world. Reports can be attached to an issue manually. [Report a bug](https://github.com/gasada-dev/display-model-optimizer/issues)
 
 ## Updates
 
@@ -43,7 +51,9 @@ This custom source works before a Modrinth project exists and replaces Mod Menu'
 
 Интеграция включает локализованную карточку мода, логотип, авторов gasada и Nodelll, лицензии MIT и GPL-3.0-only, стандартный значок клиентского мода, ссылки на сайт, исходники, ошибки, скачивание, историю изменений и инструкцию.
 
-Экран настроек разделён на **«Основное»**, **«Дополнительно»** и **«О моде»**. Нажмите **↑** в мире, чтобы открыть настройки. Подсказки доступны над полями и их названиями. Пункт «Что делает мод» открывает актуальное описание, а «Скачать мод» ведёт на последний стабильный релиз. Редактирование на разных вкладках относится к одному черновику. Диапазон дальности — **1–50 блоков**, по умолчанию **18**. Старые числовые значения 0 и ниже или выше 50 при загрузке дают дальность 50 блоков. Переключатель «Скрывать модели вне кадра» работает независимо от Entity Culling и скрытия за блоками.
+Нажмите **↑** в мире, чтобы открыть настройки. Во вкладке **«Основное»** можно переключить **«Оптимизации DMO»** и задать дальность от **1 до 50 блоков** или выбрать **«Без лимита»**. По умолчанию действует лимит **18 блоков**.
+
+Во вкладке **«Дополнительно»** включите **Debug HUD**, сохраните настройки и вернитесь в мир. Панель работает и с выключенными оптимизациями. Для баг-репорта снова откройте настройки и нажмите **«Экспорт JSON»**. Файл появится в `debug/display-model-optimizer/` внутри папки экземпляра Minecraft. Полный путь доступен рядом с кнопкой. JSON содержит применённые настройки, версии модов и последний замер из мира, если HUD успел его собрать.
 
 Уведомления об обновлениях поступают из релизов GitHub. Учитываются запущенная версия Minecraft и выбранный в Mod Menu канал обновлений. Отключение проверки в Mod Menu распространяется и на наш мод. При выборе обновления открывается страница релиза, самостоятельной установки файлов нет. Ошибки сети не мешают игре. Дополнительные библиотеки настроек не нужны; Mod Menu и Entity Culling остаются необязательными.
 

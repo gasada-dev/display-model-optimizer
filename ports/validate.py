@@ -134,7 +134,7 @@ def main(target, integration_only=False):
     base = next(p for p in nested if p.name.startswith('fabric-api-base-'))
     hooks = {
         'options':('net/minecraft/client/Options',[]),
-        '00-entity-renderer':('net/minecraft/client/renderer/entity/EntityRenderer',[]),
+        '00-entity-renderer':('net/minecraft/client/renderer/entity/EntityRenderer',[PREFIX+'debug/DebugMetrics#visibility=2']),
         'display':('net/minecraft/world/entity/Display',[PREFIX+'DisplayDistancePolicy#isOutside=1']),
         'display-renderer':('net/minecraft/client/renderer/entity/DisplayRenderer',[PREFIX+'culling/DisplayOcclusion#bounds=2']),
         'item':('net/minecraft/client/renderer/entity/DisplayRenderer$ItemDisplayRenderer',[PREFIX+'culling/DisplayOcclusion#captureItem=1']),
@@ -147,10 +147,17 @@ def main(target, integration_only=False):
         hooks.update({'group':('net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group',[PREFIX+'DrawLookupIndex#findFirst=1']),
                       'model':('net/minecraft/client/renderer/block/BlockModelResolver',[PREFIX+'BlockDisplayModelCache#update=1']),
                       'model-state':('net/minecraft/client/renderer/block/BlockModelRenderState',[])})
+        hud = 'net/minecraft/client/gui/Hud'
+        level_extractor = 'net/minecraft/client/renderer/extract/LevelExtractor'
     else:
         hooks.update({'parts':('net/minecraft/client/renderer/block/ModelBlockRenderer',[PREFIX+'BlockDisplayModelCache#collect=1']),
                       'command':('net/minecraft/client/renderer/SubmitNodeStorage$BlockSubmit',[PREFIX+'LegacyDisplayScope#submitting=1']),
                       'draw':('net/minecraft/client/renderer/feature/BlockFeatureRenderer',[PREFIX+'LegacyDisplayScope#rendering=2'])})
+        hud = 'net/minecraft/client/gui/Gui'
+        level_extractor = 'net/minecraft/client/renderer/LevelRenderer'
+    hooks['debug-hud'] = (hud, [PREFIX+'debug/DebugHud#draw=1'])
+    hooks['display-diagnostics'] = (level_extractor, [PREFIX+'debug/DebugMetrics#beginVisibility=1',
+          PREFIX+'debug/DebugMetrics#endVisibility=1', PREFIX+'debug/DebugMetrics#extracted=1'])
     prod_config = json.loads(zipfile.ZipFile(jar).read('display-model-optimizer.mixins.json'))
     gui_owner = 'net/minecraft/client/gui/screens/Screen'
     wrapper = 'extractRenderStateWithTooltipAndSubtitles' if target=='26.2' else 'renderWithTooltipAndSubtitles'

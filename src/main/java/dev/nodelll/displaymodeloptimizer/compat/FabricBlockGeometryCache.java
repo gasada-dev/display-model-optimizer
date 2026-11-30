@@ -2,6 +2,7 @@ package dev.nodelll.displaymodeloptimizer.compat;
 
 import dev.nodelll.displaymodeloptimizer.GeometryCacheLifecycle;
 import dev.nodelll.displaymodeloptimizer.OptimizerSettings;
+import dev.nodelll.displaymodeloptimizer.debug.DebugMetrics;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
@@ -31,8 +32,16 @@ public final class FabricBlockGeometryCache {
             model.emitQuads(output, level, pos, state, random, cullTest);
             return;
         }
-        LOCAL.get().emit(model, output, level, pos, state, random, cullTest, seed, Renderer.get(),
-                Minecraft.getInstance().options.cutoutLeaves().get(), GeometryCacheLifecycle.generation(), settings.modelCacheLimit());
+        long started = DebugMetrics.startCpu();
+        long generation = GeometryCacheLifecycle.generation();
+        GeometryReplayCache cache = LOCAL.get();
+        try {
+            cache.emit(model, output, level, pos, state, random, cullTest, seed, Renderer.get(),
+                    Minecraft.getInstance().options.cutoutLeaves().get(), generation, settings.modelCacheLimit());
+        } finally {
+            DebugMetrics.finishCpu(started);
+            DebugMetrics.geometryUsage(generation, cache.quadCount());
+        }
     }
 
 }

@@ -56,6 +56,9 @@ public final class MixinSmokeTest {
             require(calls(method(oldClass, "shouldRender"), "net/minecraft/client/renderer/culling/Frustum", "isVisible")
                     == calls(method(newClass, "shouldRender"), "net/minecraft/client/renderer/culling/Frustum", "isVisible"),
                     "Original vanilla frustum calls removed");
+            require(hookCalls(method(newClass, "shouldRender"), "displayModelOptimizer$distanceRejected") == 1
+                            && hookCalls(method(newClass, "shouldRender"), "displayModelOptimizer$visibilityChecked") == 4,
+                    "Debug counters must cover every exit from the visibility check exactly once");
             if (args.length > 4) {
                 require(newClass.interfaces.contains("dev/tr7zw/entityculling/access/EntityRendererInter"), "Actual Entity Culling renderer bridge did not apply");
                 require(hookCalls(method(newClass, "entityCullingIgnoresCulling"), "displayModelOptimizer$occlusionEligibility") == 1,
@@ -67,11 +70,18 @@ public final class MixinSmokeTest {
                         "Optional Entity Culling API must stay absent without the mod");
             }
         });
-        if (args.length > 4) {
-            checkAdditionalTarget(transformer, game, "net.minecraft.client.renderer.extract.LevelExtractor", (oldClass, newClass) -> {
+        checkAdditionalTarget(transformer, game, "net.minecraft.client.renderer.extract.LevelExtractor", (oldClass, newClass) -> {
+            var extraction = method(newClass, "extractVisibleEntities");
+            require(hookCalls(extraction, "displayModelOptimizer$beginDiagnostics") == 1
+                            && hookCalls(extraction, "displayModelOptimizer$finishDiagnostics") == 1
+                            && hookCalls(extraction, "displayModelOptimizer$sampleDisplayState") == 1,
+                    "Missing display diagnostics hooks");
+            if (args.length > 4)
                 require(newClass.methods.stream().anyMatch(m -> m.name.contains("extractEntityRedir")), "Actual Entity Culling extraction hook missing");
-            });
-        }
+        });
+        checkAdditionalTarget(transformer, game, "net.minecraft.client.gui.Hud", (oldClass, newClass) ->
+                require(hookCalls(method(newClass, "extractRenderState"), "displayModelOptimizer$drawDebugHud") > 0,
+                        "Missing Debug HUD overlay hook"));
         byte[] original;
         try (ZipFile zip = new ZipFile(game.toFile())) {
             original = zip.getInputStream(zip.getEntry(TARGET.replace('.', '/') + ".class")).readAllBytes();

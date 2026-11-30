@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "display_model_optimizer",
-  "version": "0.8.2+mc26.3",
+  "version": "0.9.0-beta.1+mc26.3",
   "name": "Display Model Optimizer",
   "description": "Оптимизирует отрисовку item_display и block_display кэшированием моделей, ограничением дальности, отсечением вне кадра и скрытием за блоками через Entity Culling.",
   "icon": "assets/display_model_optimizer/icon.png",
@@ -39,7 +39,7 @@
   "custom": {
     "modmenu": {
       "links": {
-        "display_model_optimizer.link.releases": "https://github.com/gasada-dev/display-model-optimizer/releases/latest",
+        "display_model_optimizer.link.releases": "https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1",
         "display_model_optimizer.link.changelog": "https://github.com/gasada-dev/display-model-optimizer/blob/main/CHANGELOG.md",
         "display_model_optimizer.link.guide": "https://github.com/gasada-dev/display-model-optimizer#installation-and-settings"
       },

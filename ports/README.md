@@ -4,7 +4,7 @@ The stable release includes separate client JARs for **Minecraft 26.3**, **26.2*
 
 ## Installation
 
-Download the JAR for your exact Minecraft version from [the latest stable release](https://github.com/gasada-dev/display-model-optimizer/releases/latest), and put it into the client's `mods` directory. Install only one DMO JAR.
+Download the JAR for your exact Minecraft version from the [0.9 beta prerelease](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1), and put it into the client's `mods` directory. Install only one DMO JAR.
 
 | Minecraft | DMO JAR suffix | Runtime | Fabric Loader | Optional dependencies used for verification |
 | --- | --- | --- | --- | --- |

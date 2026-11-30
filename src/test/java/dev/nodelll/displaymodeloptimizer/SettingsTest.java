@@ -24,6 +24,7 @@ public final class SettingsTest {
             check(migrated.cacheBlockDisplayModels() && migrated.displayRenderDistance() == 18, "New defaults appended");
             check(migrated.cullOffscreenDisplays(), "Off-screen culling defaults on for an existing configuration");
             check(migrated.cacheBlockDisplayGeometry(), "Existing configuration gains persistent geometry caching");
+            check(!migrated.debugHud(), "Debug HUD is off for existing configurations");
             Properties contents = properties(file);
             check(contents.keySet().containsAll(SettingsValues.KEYS), "Migration writes all known keys");
             check("Сохранить ё".equals(contents.getProperty("customNote")), "Unknown UTF-8 property preserved");
@@ -61,6 +62,19 @@ public final class SettingsTest {
             }
             draft.text(NumberOption.DISTANCE, "1");
             check(draft.isValid(), "One block is valid");
+            draft.unlimitedDistance(true);
+            draft.enabled(false);
+            draft.debugHud(true);
+            check(draft.values().displayRenderDistance() == SettingsValues.UNLIMITED_DISPLAY_DISTANCE,
+                    "Unlimited has its own stored distance value");
+            check(!DisplayDistancePolicy.isOutside(draft.values().displayRenderDistance(), 1000 * 1000),
+                    "Unlimited applies no extra distance cap");
+            SettingsStore.save(file, draft.values());
+            check(SettingsStore.load(file).equals(draft.values()), "Unlimited, master switch and HUD round-trip independently");
+            check("unlimited".equals(properties(file).getProperty("displayRenderDistance")), "Unlimited uses a named property value");
+            draft.unlimitedDistance(false);
+            check(draft.values().displayRenderDistance() == 1, "Toggling the mode keeps the edited numeric limit");
+            SettingsStore.save(file, wanted);
             for (NumberOption option : NumberOption.values()) {
                 draft.text(option, Integer.toString(option.maximum));
                 check(draft.valid(option), "Maximum boundary is valid");
@@ -72,6 +86,7 @@ public final class SettingsTest {
             check(draft.values().cullOccludedDisplays(), "Reset restores display occlusion default");
             check(draft.values().cullOffscreenDisplays(), "Reset restores off-screen culling default");
             check(draft.values().cacheBlockDisplayGeometry(), "Reset restores geometry caching");
+            check(!draft.debugHud() && !draft.unlimitedDistance(), "Reset restores the default diagnostic and distance modes");
             check(SettingsStore.load(file).equals(wanted), "Reset draft does not save implicitly");
 
             Properties malformedNumbers = new Properties();

@@ -3,6 +3,7 @@ package dev.nodelll.displaymodeloptimizer.compat;
 import dev.nodelll.displaymodeloptimizer.GeometryCacheLifecycle;
 import dev.nodelll.displaymodeloptimizer.LegacyDisplayScope;
 import dev.nodelll.displaymodeloptimizer.OptimizerSettings;
+import dev.nodelll.displaymodeloptimizer.debug.DebugMetrics;
 import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
@@ -44,13 +45,22 @@ public final class FabricBlockGeometryCache {
         @Override public void emitQuads(QuadEmitter output, BlockAndTintGetter level, BlockPos pos, BlockState state,
                                         RandomSource random, Predicate<Direction> cullTest) {
             var settings = OptimizerSettings.current();
-            if (level != EmptyBlockAndTintGetter.INSTANCE || !BlockPos.ZERO.equals(pos)) {
+            if (!OptimizerSettings.isEnabled() || !settings.cacheBlockDisplayGeometry() || settings.modelCacheLimit() == 0
+                    || level != EmptyBlockAndTintGetter.INSTANCE || !BlockPos.ZERO.equals(pos)) {
                 fabric().emitQuads(output, level, pos, state, random, cullTest);
                 return;
             }
             // Indigo and Sodium's simple renderers both initialize their emission random to 42.
-            LOCAL.get().emit(fabric(), output, level, pos, state, random, cullTest, 42, Renderer.get(),
-                    Minecraft.getInstance().options.cutoutLeaves().get(), GeometryCacheLifecycle.generation(), settings.modelCacheLimit());
+            long started = DebugMetrics.startCpu();
+            long generation = GeometryCacheLifecycle.generation();
+            GeometryReplayCache cache = LOCAL.get();
+            try {
+                cache.emit(fabric(), output, level, pos, state, random, cullTest, 42, Renderer.get(),
+                        Minecraft.getInstance().options.cutoutLeaves().get(), generation, settings.modelCacheLimit());
+            } finally {
+                DebugMetrics.finishCpu(started);
+                DebugMetrics.geometryUsage(generation, cache.quadCount());
+            }
         }
     }
 }

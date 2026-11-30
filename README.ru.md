@@ -6,11 +6,11 @@
 
 Форк gasada-dev. Автор оригинального мода — [Nodelll](https://github.com/Nodelll/display-model-optimizer).
 
-Во время игры нажмите **↑**, измените «Дальность моделей» (от 1 до 50 блоков) и сохраните. Старые числовые значения 0 и ниже или выше 50 при загрузке дают дальность 50 блоков. Клавишу можно переназначить в настройках управления Minecraft. Настройка действует на отрисовку `item_display` и `block_display` у этого игрока.
+Во время игры нажмите **↑**, задайте дальность от 1 до 50 блоков или выберите **«Без лимита»** и сохраните. Клавишу можно переназначить в настройках управления Minecraft.
 
 **Клиентская оптимизация отрисовки моделей display-сущностей в Minecraft.**
 
-[English](README.md) · [Скачать](https://github.com/gasada-dev/display-model-optimizer/releases/latest) · [Сообщить об ошибке](https://github.com/gasada-dev/display-model-optimizer/issues) · [Сборки](https://github.com/gasada-dev/display-model-optimizer/actions)
+[English](README.md) · [Скачать 0.9 beta](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1) · [Сообщить об ошибке](https://github.com/gasada-dev/display-model-optimizer/issues) · [Сборки](https://github.com/gasada-dev/display-model-optimizer/actions)
 
 Display Model Optimizer сокращает повторную работу при отрисовке `item_display` и `block_display`. Мод подходит для декораций, кастомной мебели, витрин и других мест с большим количеством моделей в одиночных мирах и на серверах.
 
@@ -28,7 +28,7 @@ Display Model Optimizer сокращает повторную работу пр�
 
 Display Model Optimizer снижает нагрузку на отрисовку декораций `item_display` и `block_display` на клиенте Minecraft. Он повторно использует подготовленные модели и пропускает объекты за пределами камеры или выбранной дальности. С Entity Culling также скрывает модели за непрозрачными блоками. Для межкадрового кэша геометрии используется Fabric Renderer API.
 
-Нажмите **↑** в мире, чтобы настроить дальность от **1 до 50 блоков**. Сборки для Minecraft 26.3, 26.2 и 1.21.11 доступны в [последнем релизе](https://github.com/gasada-dev/display-model-optimizer/releases/latest).
+Сборки для Minecraft 26.3, 26.2 и 1.21.11 доступны на [странице 0.9 beta](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1).
 
 ## Требования
 
@@ -42,11 +42,13 @@ Display Model Optimizer снижает нагрузку на отрисовку 
 
 ## Установка и настройки
 
-1. Скачайте один JAR для своей версии Minecraft из [последнего стабильного релиза](https://github.com/gasada-dev/display-model-optimizer/releases/latest).
+1. Скачайте один JAR для своей версии Minecraft со [страницы 0.9 beta](https://github.com/gasada-dev/display-model-optimizer/releases/tag/v0.9.0-beta.1).
 2. Удалить предыдущую версию из папки `mods`, поместить туда новый JAR и перезапустить Minecraft.
 3. Нажмите **↑** в мире. Настройки также доступны через **Mod Menu → Display Model Optimizer** и в файле `config/display-model-optimizer.properties`.
 
-**Максимальная дальность моделей по умолчанию — 18 блоков.** Параметр `displayRenderDistance` можно увеличить до **50 блоков**. Лимит применяется к `item_display` и `block_display`.
+**Лимит дальности по умолчанию — 18 блоков.** Дальность можно увеличить до **50 блоков**. Режим **«Без лимита»** оставляет дальность Minecraft и сохраняет остальные оптимизации DMO. Настройка применяется к `item_display` и `block_display`.
+
+Для сравнения отключите **«Оптимизации DMO»** на вкладке **«Основное»** и сохраните. Диагностика включается отдельно во вкладке **«Дополнительно»**. Чтобы приложить замер к баг-репорту, включите **Debug HUD**, сохраните, вернитесь в мир и затем нажмите **«Экспорт JSON»**. Путь к отчёту появится рядом с кнопкой.
 
 Отсечение вне кадра выполняется обычной проверкой камеры Minecraft и работает без Entity Culling. Параметр `cullOffscreenDisplays` по умолчанию включён и настраивается отдельно от `cullOccludedDisplays`. Учитываются реальные размеры, преобразования и интерполяция модели; видимая часть крупной модели сохраняет её отрисовку. Подробнее — в [документации отсечения](docs/CULLING.md).
 
